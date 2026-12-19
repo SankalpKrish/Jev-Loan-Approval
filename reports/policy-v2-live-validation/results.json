@@ -1,0 +1,358 @@
+[
+  {
+    "case": "eligible_salaried",
+    "file_id": "APP-7D803525D7CE",
+    "stage": "appraisal",
+    "expected_outcome": "PROCEED_TO_SANCTIONING_AUTHORITY",
+    "outcome": "PROCEED_TO_SANCTIONING_AUTHORITY",
+    "outcome_passed": true,
+    "model_event": "MODEL_CALL",
+    "model_version": "jev-1.13.0",
+    "input_tokens": 11041,
+    "latency_ms": 808.5565750006936,
+    "state_hash": "04e45d13728b340a63bf84308a9ce4bd0667a8da1a1746eff21a8e32deb729c6",
+    "question_checks": [
+      {
+        "qid": "A_fields_cohere",
+        "expected": true,
+        "prediction": 0.98,
+        "confidence": 0.96,
+        "passed": true
+      },
+      {
+        "qid": "C_capacity",
+        "expected": 4,
+        "prediction": 4,
+        "confidence": 0.99,
+        "passed": true
+      },
+      {
+        "qid": "C_foir_within_limit",
+        "expected": true,
+        "prediction": 0.98,
+        "confidence": 0.96,
+        "passed": true
+      },
+      {
+        "qid": "D_closeness",
+        "expected": 4,
+        "prediction": 4,
+        "confidence": 0.99,
+        "passed": true
+      },
+      {
+        "qid": "D_top_doubt",
+        "expected": "D_doubt_stability",
+        "prediction": "D_doubt_stability",
+        "passed": true
+      }
+    ],
+    "answers": {
+      "A_address_proof_valid": {
+        "derived_confidence": 0.96,
+        "noul": 0.98,
+        "type": "noul"
+      },
+      "A_fields_cohere": {
+        "derived_confidence": 0.96,
+        "noul": 0.98,
+        "type": "noul"
+      },
+      "A_income_proof_current": {
+        "derived_confidence": 0.98,
+        "noul": 0.99,
+        "type": "noul"
+      },
+      "A_statements_cover_months": {
+        "derived_confidence": 0.98,
+        "noul": 0.99,
+        "type": "noul"
+      },
+      "B_identity_coheres": {
+        "derived_confidence": 0.96,
+        "noul": 0.98,
+        "type": "noul"
+      },
+      "B_salary_matches_employer": {
+        "derived_confidence": 0.94,
+        "noul": 0.97,
+        "type": "noul"
+      },
+      "B_synthetic_identity_signals": {
+        "derived_confidence": 0.88,
+        "noul": 0.06,
+        "type": "noul"
+      },
+      "C_capacity": {
+        "confidence": 0.99,
+        "legend": {
+          "0": {
+            "examples": [
+              "foir_headroom, band <-10, volatility low: final level 0",
+              "foir_headroom, band <-10, volatility moderate: final level 0",
+              "foir_headroom, band <-10, volatility high: final level 0"
+            ],
+            "level": "over_stretched",
+            "not_for": "A selected table cell other than 0; other dimensions do not change this cell.",
+            "what": "The selected table cell is 0. All volatility deductions are already included."
+          },
+          "1": {
+            "examples": [
+              "foir_headroom, band -10-0, volatility low: final level 1",
+              "foir_headroom, band -10-0, volatility moderate: final level 1",
+              "foir_headroom, band 0-10, volatility high: final level 1"
+            ],
+            "level": "over_limit",
+            "not_for": "A selected table cell other than 1; other dimensions do not change this cell.",
+            "what": "The selected table cell is 1. All volatility deductions are already included."
+          },
+          "2": {
+            "examples": [
+              "foir_headroom, band 0-10, volatility low: final level 2",
+              "foir_headroom, band 0-10, volatility moderate: final level 2",
+              "foir_headroom, band 10-20, volatility high: final level 2"
+            ],
+            "level": "at_limit",
+            "not_for": "A selected table cell other than 2; other dimensions do not change this cell.",
+            "what": "The selected table cell is 2. All volatility deductions are already included."
+          },
+          "3": {
+            "examples": [
+              "foir_headroom, band 10-20, volatility low: final level 3",
+              "foir_headroom, band 10-20, volatility moderate: final level 3",
+              "foir_headroom, band >=20, volatility high: final level 3"
+            ],
+            "level": "comfortable",
+            "not_for": "A selected table cell other than 3; other dimensions do not change this cell.",
+            "what": "The selected table cell is 3. All volatility deductions are already included."
+          },
+          "4": {
+            "examples": [
+              "foir_headroom, band >=20, volatility low: final level 4",
+              "foir_headroom, band >=20, volatility moderate: final level 4",
+              "dscr, band >2, volatility low: final level 4"
+            ],
+            "level": "strong",
+            "not_for": "A selected table cell other than 4; other dimensions do not change this cell.",
+            "what": "The selected table cell is 4. All volatility deductions are already included."
+          }
+        },
+        "probabilities": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 1.0
+        },
+        "score": 3.98,
+        "type": "score"
+      },
+      "C_foir_within_limit": {
+        "derived_confidence": 0.96,
+        "noul": 0.98,
+        "type": "noul"
+      },
+      "C_income_stable": {
+        "derived_confidence": 0.98,
+        "noul": 0.99,
+        "type": "noul"
+      },
+      "C_recent_delinquency": {
+        "derived_confidence": 0.98,
+        "noul": 0.01,
+        "type": "noul"
+      },
+      "C_willingness": {
+        "confidence": 1.0,
+        "legend": {
+          "0": {
+            "examples": [
+              "writeoffs_or_settlements 1 with max_dpd_12m_band 0",
+              "max_dpd_12m_band 90+ with writeoffs_or_settlements 0",
+              "writeoffs_or_settlements 2 with max_dpd_12m_band 30-59"
+            ],
+            "level": "severe",
+            "not_for": "A max_dpd_12m_band of 60-89 with no write-off or settlement.",
+            "what": "`bureau.writeoffs_or_settlements` is 1 or more, or `bureau.max_dpd_12m_band` is 90+."
+          },
+          "1": {
+            "examples": [
+              "max_dpd_12m_band 60-89 with writeoffs_or_settlements 0 and emi_bounces_6m 0",
+              "max_dpd_12m_band 60-89 with emi_bounces_6m 3"
+            ],
+            "level": "serious",
+            "not_for": "A 90+ band or any write-off (severe), and a 30-59 band (weak).",
+            "what": "`bureau.max_dpd_12m_band` is 60-89 and `bureau.writeoffs_or_settlements` is 0."
+          },
+          "2": {
+            "examples": [
+              "max_dpd_12m_band 30-59",
+              "max_dpd_12m_band 0 with emi_bounces_6m 2",
+              "max_dpd_12m_band 1-29 with emi_bounces_6m 3"
+            ],
+            "level": "weak",
+            "not_for": "A band of 60-89 or 90+, and any write-off.",
+            "what": "`bureau.max_dpd_12m_band` is 30-59, or `bank.emi_bounces_6m` is 2 or more, with `bureau.writeoffs_or_settlements` 0 and a band below 60-89."
+          },
+          "3": {
+            "examples": [
+              "max_dpd_12m_band 1-29 with emi_bounces_6m 0",
+              "max_dpd_12m_band 0 with emi_bounces_6m 1"
+            ],
+            "level": "minor_slip",
+            "not_for": "A band of 30-59 or worse, 2 or more bounces, and any write-off.",
+            "what": "`bureau.max_dpd_12m_band` is 1-29, or `bank.emi_bounces_6m` is exactly 1; `bureau.writeoffs_or_settlements` is 0 and `bank.emi_bounces_6m` is at most 1."
+          },
+          "4": {
+            "examples": [
+              "max_dpd_12m_band 0, emi_bounces_6m 0, writeoffs_or_settlements 0",
+              "bureau score_band NTC with max_dpd_12m_band 0, emi_bounces_6m 0, writeoffs_or_settlements 0"
+            ],
+            "level": "spotless",
+            "not_for": "Any days past due, any bounce, and any write-off. A thin bureau file with these values is still spotless.",
+            "what": "`bureau.max_dpd_12m_band` is 0, `bank.emi_bounces_6m` is 0 and `bureau.writeoffs_or_settlements` is 0."
+          }
+        },
+        "probabilities": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 1.0
+        },
+        "score": 4.0,
+        "type": "score"
+      },
+      "D_closeness": {
+        "confidence": 0.99,
+        "legend": {
+          "0": {
+            "examples": [
+              "Smallest signed margin is -2: this level.",
+              "Smallest signed margin is -1.1: this level."
+            ],
+            "level": "clearly_not_sanctionable",
+            "not_for": "A minimum margin outside this interval.",
+            "what": "minimum margin < -1"
+          },
+          "1": {
+            "examples": [
+              "Smallest signed margin is -1: this level.",
+              "Smallest signed margin is -0.4: this level."
+            ],
+            "level": "probably_not_sanctionable",
+            "not_for": "A minimum margin outside this interval.",
+            "what": "-1 <= minimum margin < -0.3"
+          },
+          "2": {
+            "examples": [
+              "Smallest signed margin is -0.3: this level.",
+              "Smallest signed margin is 0: this level."
+            ],
+            "level": "on_the_boundary",
+            "not_for": "A minimum margin outside this interval.",
+            "what": "-0.3 <= minimum margin < 0.3"
+          },
+          "3": {
+            "examples": [
+              "Smallest signed margin is 0.3: this level.",
+              "Smallest signed margin is 0.9: this level."
+            ],
+            "level": "probably_sanctionable",
+            "not_for": "A minimum margin outside this interval.",
+            "what": "0.3 <= minimum margin < 1"
+          },
+          "4": {
+            "examples": [
+              "Smallest signed margin is 1: this level.",
+              "Smallest signed margin is 2: this level."
+            ],
+            "level": "clearly_sanctionable",
+            "not_for": "A minimum margin outside this interval.",
+            "what": "minimum margin >= 1"
+          }
+        },
+        "probabilities": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 1.0
+        },
+        "score": 3.99,
+        "type": "score"
+      },
+      "D_doubt_debt_burden": {
+        "derived_confidence": 0.94,
+        "noul": 0.03,
+        "type": "noul"
+      },
+      "D_doubt_income_documentation": {
+        "derived_confidence": 0.94,
+        "noul": 0.03,
+        "type": "noul"
+      },
+      "D_doubt_repayment_history": {
+        "derived_confidence": 0.96,
+        "noul": 0.02,
+        "type": "noul"
+      },
+      "D_doubt_stability": {
+        "derived_confidence": 0.94,
+        "noul": 0.97,
+        "type": "noul"
+      },
+      "D_doubt_thin_file": {
+        "derived_confidence": 0.96,
+        "noul": 0.02,
+        "type": "noul"
+      }
+    },
+    "reasons": [
+      {
+        "qid": "C_foir_within_limit",
+        "p": 0.98,
+        "confidence": 0.96,
+        "text": "Debt burden is above the segment limit"
+      },
+      {
+        "qid": "C_capacity",
+        "p": 3.98,
+        "confidence": 0.99,
+        "text": "Income leaves little room for the proposed EMI: debt burden at or over the segment limit, or unstable income"
+      },
+      {
+        "qid": "C_recent_delinquency",
+        "p": 0.01,
+        "confidence": 0.98,
+        "text": "Worst delinquency in the last 12 months was 30 or more days past due"
+      },
+      {
+        "qid": "C_income_stable",
+        "p": 0.99,
+        "confidence": 0.98,
+        "text": "Income is volatile or has a short history"
+      }
+    ],
+    "policy_version": "policy-2026.10-v2",
+    "model_failure": null
+  },
+  {
+    "case": "self_employed_incoherent_income",
+    "file_id": "APP-C9B936CFF7BC",
+    "stage": "appraisal",
+    "expected_outcome": "DEFICIENCY_NOTICE",
+    "outcome": "HUMAN_REVIEW",
+    "outcome_passed": false,
+    "model_event": "MODEL_FAILURE",
+    "model_version": null,
+    "input_tokens": null,
+    "latency_ms": 2001.6342859998986,
+    "state_hash": "92d9df6abdfe4a731b93cb0fce8fb9bfb7201010c0df5b09a31305c3023fcb53",
+    "question_checks": [],
+    "answers": {},
+    "reasons": [],
+    "policy_version": "policy-2026.10-v2",
+    "model_failure": "timeout"
+  }
+]

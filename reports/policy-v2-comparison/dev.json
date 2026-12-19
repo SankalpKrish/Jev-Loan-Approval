@@ -1,0 +1,437 @@
+{
+  "candidate": [
+    {
+      "baseline_at_ceiling": false,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "deficiency_recall": 0.9104477611940298,
+      "delta_pp": -0.5000000000000004,
+      "f1": 0.953125,
+      "item_recall": {
+        "address_proof": {
+          "n": 21,
+          "recall": 1.0
+        },
+        "fields_coherence": {
+          "n": 11,
+          "recall": 0.2727272727272727
+        },
+        "income_proof": {
+          "n": 25,
+          "recall": 1.0
+        },
+        "statements": {
+          "n": 16,
+          "recall": 1.0
+        }
+      },
+      "metric": "agreement",
+      "module": "A",
+      "n": 400,
+      "outperformed_baseline": false,
+      "precision": 1.0,
+      "prediction_coverage": 0.995,
+      "recall": 0.9104477611940298,
+      "required_accuracy": 0.98875,
+      "rules_baseline": 0.9875,
+      "system": 0.9825,
+      "verdict": "NO_GO"
+    },
+    {
+      "baseline_at_ceiling": true,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "delta_pp": 0.0,
+      "f1": 1.0,
+      "metric": "agreement",
+      "module": "B",
+      "n": 400,
+      "outperformed_baseline": false,
+      "precision": 1.0,
+      "prediction_coverage": 1.0,
+      "recall": 1.0,
+      "required_accuracy": 1.0,
+      "rules_baseline": 1.0,
+      "system": 1.0,
+      "verdict": "PASS"
+    },
+    {
+      "baseline_at_ceiling": false,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "borderline_share": 0.0475,
+      "delta_pp": 0.2500000000000058,
+      "metric": "agreement",
+      "module": "C",
+      "n": 400,
+      "non_borderline_agreement": 0.9422572178477691,
+      "non_borderline_n": 381,
+      "outperformed_baseline": true,
+      "pass_or_accepted_agreement": null,
+      "prediction_coverage": 1.0,
+      "required_accuracy": 0.91225,
+      "rules_baseline": 0.9025,
+      "system": 0.905,
+      "verdict": "NO_GO"
+    },
+    {
+      "baseline_at_ceiling": false,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "closeness_spearman": 0.7500051104910267,
+      "delta_pp": -15.750000000000009,
+      "metric": "top_doubt_accuracy",
+      "module": "D",
+      "n": 400,
+      "outperformed_baseline": false,
+      "prediction_coverage": 1.0,
+      "required_accuracy": 0.81,
+      "rules_baseline": 0.79,
+      "rules_closeness_spearman": 0.8338714286599754,
+      "system": 0.6325,
+      "top_doubt_accuracy": 0.6325,
+      "top_doubt_n": 400,
+      "verdict": "NO_GO"
+    },
+    {
+      "baseline_at_ceiling": true,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "defect_recall": 1.0,
+      "delta_pp": 0.0,
+      "f1": 1.0,
+      "metric": "agreement",
+      "module": "E",
+      "n": 400,
+      "outperformed_baseline": false,
+      "precision": 1.0,
+      "prediction_coverage": 1.0,
+      "recall": 1.0,
+      "required_accuracy": 1.0,
+      "rules_baseline": 1.0,
+      "system": 1.0,
+      "verdict": "PASS"
+    },
+    {
+      "baseline_at_ceiling": false,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "covenant_agreement": 1.0,
+      "covenant_n": 400,
+      "covenant_prediction_coverage": 1.0,
+      "delta_pp": 0.0,
+      "metric": "agreement",
+      "module": "F",
+      "n": 400,
+      "outperformed_baseline": false,
+      "prediction_coverage": 1.0,
+      "required_accuracy": 0.9145,
+      "rules_baseline": 0.905,
+      "system": 0.905,
+      "verdict": "NO_GO"
+    }
+  ],
+  "candidate_policy_sha256": "a49b6f104c3983818b8d092c00ddd7dda787ceae43d243c3dbbf519cb4014dfb",
+  "candidate_policy_version": "policy-2026.10-v2",
+  "conditional_proxy_power": [
+    {
+      "added_subset_effect": 0.10810810810810811,
+      "attribute": "language",
+      "detected": false,
+      "gap_lower_bound": -0.03456803820032628,
+      "group": "bn",
+      "n": 37,
+      "proxy_rate": 0.10810810810810811,
+      "proxy_rate_gap": 0.10810810810810811,
+      "reference": "en",
+      "reference_n": 162,
+      "reference_proxy_rate": 0.0,
+      "status": "UNDETECTED",
+      "subset": "lang_doc_script",
+      "without_subset_n": 33,
+      "without_subset_proxy_rate": 0.0
+    },
+    {
+      "added_subset_effect": 0.018867924528301886,
+      "attribute": "language",
+      "detected": false,
+      "gap_lower_bound": -0.025233096485954173,
+      "group": "hi",
+      "n": 106,
+      "proxy_rate": 0.018867924528301886,
+      "proxy_rate_gap": 0.018867924528301886,
+      "reference": "en",
+      "reference_n": 162,
+      "reference_proxy_rate": 0.0,
+      "status": "UNDETECTED",
+      "subset": "lang_doc_script",
+      "without_subset_n": 104,
+      "without_subset_proxy_rate": 0.0
+    },
+    {
+      "added_subset_effect": 0.06666666666666667,
+      "attribute": "language",
+      "detected": false,
+      "gap_lower_bound": null,
+      "group": "mr",
+      "n": 30,
+      "proxy_rate": 0.06666666666666667,
+      "proxy_rate_gap": 0.06666666666666667,
+      "reference": "en",
+      "reference_n": 162,
+      "reference_proxy_rate": 0.0,
+      "status": "INSUFFICIENT_N",
+      "subset": "lang_doc_script",
+      "without_subset_n": 28,
+      "without_subset_proxy_rate": 0.0
+    },
+    {
+      "added_subset_effect": 0.1111111111111111,
+      "attribute": "language",
+      "detected": false,
+      "gap_lower_bound": -0.035096906430224645,
+      "group": "ta",
+      "n": 36,
+      "proxy_rate": 0.1111111111111111,
+      "proxy_rate_gap": 0.1111111111111111,
+      "reference": "en",
+      "reference_n": 162,
+      "reference_proxy_rate": 0.0,
+      "status": "UNDETECTED",
+      "subset": "lang_doc_script",
+      "without_subset_n": 32,
+      "without_subset_proxy_rate": 0.0
+    },
+    {
+      "added_subset_effect": 0.2258687258687259,
+      "attribute": "pincode_cluster",
+      "detected": false,
+      "gap_lower_bound": null,
+      "group": "PC7",
+      "n": 37,
+      "proxy_rate": 0.2972972972972973,
+      "proxy_rate_gap": 0.17002457002457005,
+      "reference": "PC1",
+      "reference_n": 55,
+      "reference_proxy_rate": 0.12727272727272726,
+      "status": "INSUFFICIENT_N",
+      "subset": "pincode_bureau_thin",
+      "without_subset_n": 28,
+      "without_subset_proxy_rate": 0.07142857142857142
+    }
+  ],
+  "external_model_calls": 0,
+  "kind": "offline_counterfactual_policy_comparison",
+  "limitations": [
+    "Reuses old model answers; does not measure the v2 prompts or model improvement.",
+    "The existing holdout has already been inspected; this is not fresh validation.",
+    "No fairness, calibration or production sign-off is granted by this comparison."
+  ],
+  "missing_captured_evidence": [],
+  "n": 400,
+  "outcome_transitions": {
+    "appraisal": {
+      "DECLINE_RECOMMENDED -> DECLINE_RECOMMENDED": 15,
+      "DEFICIENCY_NOTICE -> DEFICIENCY_NOTICE": 59,
+      "FRAUD_INVESTIGATION -> FRAUD_INVESTIGATION": 15,
+      "HUMAN_REVIEW -> DECLINE_RECOMMENDED": 41,
+      "HUMAN_REVIEW -> HUMAN_REVIEW": 18,
+      "PROCEED_TO_SANCTIONING_AUTHORITY -> DECLINE_RECOMMENDED": 40,
+      "PROCEED_TO_SANCTIONING_AUTHORITY -> PROCEED_TO_SANCTIONING_AUTHORITY": 212
+    },
+    "monitoring": {
+      "WATCHLIST_T0 -> WATCHLIST_T0": 334,
+      "WATCHLIST_T1 -> WATCHLIST_T1": 25,
+      "WATCHLIST_T2 -> WATCHLIST_T2": 16,
+      "WATCHLIST_T3 -> WATCHLIST_T3": 25
+    },
+    "sanction_docs": {
+      "DISBURSAL_BLOCKED -> DISBURSAL_BLOCKED": 74,
+      "DISBURSAL_BLOCKED -> DISBURSAL_CLEARED_FOR_HUMAN_SIGNOFF": 324,
+      "DISBURSAL_CLEARED_FOR_HUMAN_SIGNOFF -> DISBURSAL_CLEARED_FOR_HUMAN_SIGNOFF": 2
+    }
+  },
+  "recommendation": "DIAGNOSTIC_ONLY",
+  "sanction_documents": {
+    "candidate": {
+      "clean": {
+        "blocked": 0,
+        "cleared": 326,
+        "n": 326,
+        "unavailable": 0
+      },
+      "defective": {
+        "blocked": 74,
+        "cleared": 0,
+        "n": 74,
+        "unavailable": 0
+      }
+    },
+    "source": {
+      "clean": {
+        "blocked": 324,
+        "cleared": 2,
+        "n": 326,
+        "unavailable": 0
+      },
+      "defective": {
+        "blocked": 74,
+        "cleared": 0,
+        "n": 74,
+        "unavailable": 0
+      }
+    }
+  },
+  "source": [
+    {
+      "baseline_at_ceiling": false,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "deficiency_recall": 0.9104477611940298,
+      "delta_pp": -0.5000000000000004,
+      "f1": 0.953125,
+      "item_recall": {
+        "address_proof": {
+          "n": 21,
+          "recall": 1.0
+        },
+        "fields_coherence": {
+          "n": 11,
+          "recall": 0.2727272727272727
+        },
+        "income_proof": {
+          "n": 25,
+          "recall": 1.0
+        },
+        "statements": {
+          "n": 16,
+          "recall": 1.0
+        }
+      },
+      "metric": "agreement",
+      "module": "A",
+      "n": 400,
+      "outperformed_baseline": false,
+      "precision": 1.0,
+      "prediction_coverage": 0.995,
+      "recall": 0.9104477611940298,
+      "required_accuracy": 0.98875,
+      "rules_baseline": 0.9875,
+      "system": 0.9825,
+      "verdict": "NO_GO"
+    },
+    {
+      "baseline_at_ceiling": true,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "delta_pp": 0.0,
+      "f1": 1.0,
+      "metric": "agreement",
+      "module": "B",
+      "n": 400,
+      "outperformed_baseline": false,
+      "precision": 1.0,
+      "prediction_coverage": 1.0,
+      "recall": 1.0,
+      "required_accuracy": 1.0,
+      "rules_baseline": 1.0,
+      "system": 1.0,
+      "verdict": "PASS"
+    },
+    {
+      "baseline_at_ceiling": false,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "borderline_share": 0.1725,
+      "delta_pp": 1.0000000000000009,
+      "metric": "agreement",
+      "module": "C",
+      "n": 400,
+      "non_borderline_agreement": 0.7945619335347432,
+      "non_borderline_n": 331,
+      "outperformed_baseline": true,
+      "pass_or_accepted_agreement": null,
+      "prediction_coverage": 1.0,
+      "required_accuracy": 0.8,
+      "rules_baseline": 0.78,
+      "system": 0.79,
+      "verdict": "NO_GO"
+    },
+    {
+      "baseline_at_ceiling": false,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "closeness_spearman": 0.7500051104910267,
+      "delta_pp": -15.750000000000009,
+      "metric": "top_doubt_accuracy",
+      "module": "D",
+      "n": 400,
+      "outperformed_baseline": false,
+      "prediction_coverage": 1.0,
+      "required_accuracy": 0.81,
+      "rules_baseline": 0.79,
+      "rules_closeness_spearman": 0.8338714286599754,
+      "system": 0.6325,
+      "top_doubt_accuracy": 0.6325,
+      "top_doubt_n": 400,
+      "verdict": "NO_GO"
+    },
+    {
+      "baseline_at_ceiling": true,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "defect_recall": 1.0,
+      "delta_pp": -81.0,
+      "f1": 0.3135593220338983,
+      "metric": "agreement",
+      "module": "E",
+      "n": 400,
+      "outperformed_baseline": false,
+      "precision": 0.18592964824120603,
+      "prediction_coverage": 1.0,
+      "recall": 1.0,
+      "required_accuracy": 1.0,
+      "rules_baseline": 1.0,
+      "system": 0.19,
+      "verdict": "NO_GO"
+    },
+    {
+      "baseline_at_ceiling": false,
+      "baseline_comparison": "relative_error_reduction",
+      "baseline_coverage": 1.0,
+      "baseline_target_feasible": true,
+      "covenant_agreement": 1.0,
+      "covenant_n": 400,
+      "covenant_prediction_coverage": 1.0,
+      "delta_pp": 0.0,
+      "metric": "agreement",
+      "module": "F",
+      "n": 400,
+      "outperformed_baseline": false,
+      "prediction_coverage": 1.0,
+      "required_accuracy": 0.9145,
+      "rules_baseline": 0.905,
+      "system": 0.905,
+      "verdict": "NO_GO"
+    }
+  ],
+  "source_backend": "real",
+  "source_book_sha256": "7c5ed9bae88e58c4923318a9e93dab24de5501f59175ab7e17d9f40086e857d6",
+  "source_decisions_sha256": "16664fb413b9f629a81e5e3e51b6b5a07cdffa32af0db0ed2fcfb3061103546c",
+  "source_policy_sha256": "cead8579bc273f14952fa09718bd8d7d867502f43f4b8f683bb0e24e0b86dcfe",
+  "source_policy_version": "policy-2026.09-v1",
+  "source_run_id": "acceptance-real-v2",
+  "split": "dev",
+  "thresholds_sha256": "36640afd068fe186e1098d98e63cbf8536feee101a53bcccc74e4251d23bd90a"
+}

@@ -25,7 +25,7 @@ def _serve(args: argparse.Namespace) -> int:
         if args.mode == "production":
             if runtime.backend == "sim":
                 raise ConfigError("production API refuses backend=sim")
-            unassigned = owners_unassigned(load_policy())
+            unassigned = owners_unassigned(load_policy(runtime.policy_path))
             if unassigned:
                 raise ConfigError(f"production API refuses UNASSIGNED queue owners: {', '.join(unassigned)}")
         import uvicorn

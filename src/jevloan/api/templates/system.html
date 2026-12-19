@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block title %}System & policy · Auditr{% endblock %}{% block content %}{% set q = metrics.queue %}{% set a = metrics.audit %}{% set events = a.by_event %}
+<div class="page-heading"><div><h1>Know what’s behind the recommendation.</h1><p>What this workspace has processed, and the rules it is running under.</p></div><a class="button secondary" href="/system">Refresh status</a></div>
+<section class="queue-panel system-panel"><h2>Review work</h2><div class="stat-grid">
+<div class="stat"><span>Applications loaded</span><strong>{{ '{:,}'.format(metrics.files) }}</strong><small>synthetic loan files</small></div>
+<div class="stat"><span>Awaiting review</span><strong>{{ q.open }}</strong><small>{{ 'item' if q.open == 1 else 'items' }} in queue</small></div>
+<div class="stat"><span>Decisions recorded</span><strong>{{ q.decided }}</strong><small>named human decisions</small></div>
+<div class="stat"><span>Oldest open item</span><strong>{{ q.oldest_open_ts[:10] if q.oldest_open_ts else '—' }}</strong><small>{{ 'queued' if q.oldest_open_ts else 'queue is empty' }}</small></div>
+</div>
+{% if q.total %}<div class="queue-breakdown"><h3>Where the work is sitting</h3><dl class="system-list">{% for name, counts in q.by_queue.items() %}{% if counts.open or counts.decided %}<div><dt>{{ name|replace('_',' ')|title }}</dt><dd>{{ counts.open }} open<span class="muted-sep">·</span>{{ counts.decided }} decided</dd></div>{% endif %}{% endfor %}</dl></div>{% endif %}
+{% if q.decided %}<div class="queue-breakdown"><h3>What reviewers decided</h3><dl class="system-list">{% for name, count in q.decisions.items() %}{% if count %}<div><dt>{{ name|title }}</dt><dd>{{ count }}<span class="muted-sep">·</span>{{ '{:.0f}'.format(100 * count / q.decided) }}% of decisions</dd></div>{% endif %}{% endfor %}</dl></div>{% endif %}
+</section>
+<section class="queue-panel system-panel"><h2>Audit trail</h2><div class="stat-grid">
+<div class="stat"><span>Entries recorded</span><strong>{{ '{:,}'.format(a.entries) }}</strong><small>every step, append-only</small></div>
+<div class="stat"><span>Files with history</span><strong>{{ '{:,}'.format(a.files) }}</strong><small>distinct file references</small></div>
+<div class="stat"><span>Integrity check</span><strong class="{{ 'ok' if health.audit_ok else 'bad' }}">{{ 'Verified' if health.audit_ok else 'Failed' }}</strong><small>{{ '{:,}'.format(a.entries) }} hashes checked</small></div>
+<div class="stat"><span>Named reviewers</span><strong>{{ a.reviewers }}</strong><small>{{ 'person has decided' if a.reviewers == 1 else 'people have decided' }}</small></div>
+</div>
+{% if a.entries %}<div class="queue-breakdown"><h3>What was recorded</h3><dl class="system-list">{% for name, count in events.items() %}{% if count %}<div><dt>{{ name|replace('_',' ')|title }}</dt><dd>{{ '{:,}'.format(count) }}</dd></div>{% endif %}{% endfor %}</dl></div>
+<div class="queue-breakdown"><h3>Volume</h3><dl class="system-list"><div><dt>Input tokens</dt><dd>{{ '{:,}'.format(a.input_tokens) }}</dd></div>{% if a.mean_latency_ms %}<div><dt>Mean model latency</dt><dd>{{ '%.0f'|format(a.mean_latency_ms) }} ms</dd></div><div><dt>Slowest model call</dt><dd>{{ '%.0f'|format(a.slowest_latency_ms) }} ms</dd></div>{% endif %}<div><dt>First entry</dt><dd>{{ a.first_ts[:16]|replace('T',' ') }} UTC</dd></div><div><dt>Latest entry</dt><dd>{{ a.last_ts[:16]|replace('T',' ') }} UTC</dd></div></dl></div>{% endif %}
+</section>
+<section class="queue-panel system-panel"><h2>Configuration</h2><dl class="system-list"><div><dt>Policy version</dt><dd>{{ health.policy_version }}</dd></div><div><dt>Model</dt><dd>{{ health.model }}</dd></div><div><dt>Backend</dt><dd>{{ health.backend|upper }}</dd></div></dl></section>
+<section class="governance"><h2>A recommendation is the start of a review.</h2><p>{{ disclaimer }}</p><p>This local service has no authentication or access control. Bank authentication and authorization are required before production use.</p><a href="/docs" class="text-link">Explore the API documentation {{ icon('arrow',16) }}</a></section>{% endblock %}

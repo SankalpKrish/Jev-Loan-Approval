@@ -63,7 +63,7 @@ def test_load_yaml_versioned_missing_file(tmp_path: Path):
 
 def test_shipped_runtime_yaml(isolated_env: Path):
     cfg = load_runtime(repo_root() / "config" / "runtime.yaml")
-    assert cfg == RuntimeConfig(version="runtime-v1", backend="sim")
+    assert cfg == RuntimeConfig(version="runtime-v1", backend="sim", policy_path="config/policy/policy_v2.yaml")
     assert (cfg.model, cfg.timeout_budget_s, cfg.max_concurrency, cfg.rate_limit_rpm) == ("jev-latest", 2.0, 16, 1000)
     assert (cfg.breaker_failure_threshold, cfg.breaker_cooldown_s) == (5, 30.0)
     assert (cfg.db_path, cfg.book_path) == ("data/jevloan.db", "data/book.jsonl")

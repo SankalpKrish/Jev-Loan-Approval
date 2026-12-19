@@ -1,6 +1,6 @@
-# Jev Loan Approval Support
+# Auditr Loan Approval Support
 
-This project is an advisory workflow for reviewing synthetic loan files with Jev. It turns compact, redacted
+This project is an advisory workflow for reviewing synthetic loan files with Auditr. It turns compact, redacted
 stage data into model answers, applies versioned bank policy in code, records an audit trail, and routes cases that
 need a person to a review queue. It does not sanction a loan, authorize disbursal, or make an autonomous decline.
 
@@ -10,6 +10,29 @@ minimum, and fairness checks failed. The simulator remains provisional. Read the
 [docs/GO_NO_GO_MEMO.md](docs/GO_NO_GO_MEMO.md); operational success does not establish lending quality.
 
 ## Workflow
+
+The application portal now includes **Create a new application** at `/applications/new`. Enter an
+identifier-free synthetic loan scenario for any of the four supported segments, save it, then request an
+appraisal from its detail page. The entered financial details determine the model state; intake does not
+copy a random book fixture. Proposed EMI, FOIR/DSCR and home-loan LTV are calculated in code.
+
+Creation uses no model credits. An appraisal uses one request for modules A–D through the existing PII
+gate, gateway and policy engine. The detail page saves and displays the recommendation, module scores,
+model probabilities and confidence, with a link to human review when queued. Duplicate score requests,
+page refreshes and restarts reuse the saved result. Retrying a failed attempt is an explicit action that
+may consume credits; successful appraisals are not re-run. A request interrupted while processing stays
+marked as in progress rather than automatically starting another paid attempt.
+
+Applications persist in the `applications` table in the configured workspace database, alongside the
+audit and review queue; the existing fixture book is unchanged. API intake is
+`POST /api/v1/applications` with a UUID `Idempotency-Key` header and the validated financial/evidence
+fields documented in `/docs`. Reusing the key returns the same application; changing its payload returns
+a conflict. Sanction documents and monitoring remain unavailable for these new applications because
+they have no sanction documents or disbursal history. Identity/evidence summaries are fictional and
+the form states its default assumptions; it does not upload or verify real borrower documents.
+
+An offline investigation of the saved real-model acceptance failures and a corrected local chaos-test
+assertion is documented in [docs/MODEL_TEST_DIAGNOSIS.md](docs/MODEL_TEST_DIAGNOSIS.md).
 
 The three stages are `appraisal` (modules A through D), `sanction_docs` (module E), and `monitoring` (module F).
 For each stage, the state builder sends a compact state through the PII gate, the gateway writes one model-call,
@@ -141,17 +164,18 @@ The headline evaluation uses 1,600 holdout files; the 400 dev files are reported
 routing-calibration stop condition, passed, although two routing questions failed their individual calibration
 limits. All three engineered disparities went undetected on the real run; the simulator missed the gender and
 PIN-cluster disparities. These are failed fairness-power acceptance checks, not successful fairness validation.
-Unexplained parity breaches also failed S9. Calibration-in-the-large uses the policy composite as a probability
-proxy, so it must not be interpreted as validation of a calibrated probability of default.
+Unexplained parity breaches also failed S9. The historical report used the policy composite as a probability
+proxy. The corrected evaluator reports that score gap as a diagnostic and requires a calibrated probability
+for calibration-in-the-large; absent calibration remains insufficient evidence.
 
 The recorded real holdout cost was about USD 0.000951 per file at the configured price. The full run used
 45,299,282 input tokens (about USD 1.90 under that price). Reported file latency sums stage-call latencies;
 it is not end-to-end elapsed time. Pricing recommendations themselves come from the versioned grid in
 `config/pricing/pricing_v1.yaml`; each `PRICING` audit entry records the base, adjustment line items, rate,
-EMI, and recomputed APR. Jev does not choose a price.
+EMI, and recomputed APR. Auditr does not choose a price.
 
 Full machine-readable results and disagreements are in [reports/acceptance-real-v2](reports/acceptance-real-v2/)
-and [reports/acceptance-sim](reports/acceptance-sim/). No tuning was performed against holdout data. M3 is complete
+and [reports/acceptance-sim](reports/acceptance-sim/). Those archived runs retain their original policy and thresholds. M3 is complete
 because the specification accepts a measured NO-GO with reasons; M5 monitors remain withheld until a future
 pre-registered evaluation supports GO and bank sign-off is complete.
 
@@ -168,3 +192,32 @@ Acceptance data and SQLite databases are ignored by Git. This workspace retains 
 `data/acceptance/` and `data/runs/`; preserve those files alongside the reports for an independent replay audit.
 The book's identifiers are synthetic but must still be treated as raw PII test material. Scripts pass syntax
 validation and the working changes pass `git diff --check`.
+
+## Frontend workspace
+
+Run `.venv/bin/python -m jevloan api serve --mode dev` and open
+[http://localhost:8000](http://localhost:8000). No separate frontend build is required.
+
+- `/review`: searchable, stage-filtered human review queue with CSV export.
+- `/review/{item_id}`: advisory evidence, model probabilities, audit events and named decision form.
+- `/applications`: paginated synthetic application portal, appraisal requests and review status.
+- `/history`: recorded reviewer decisions.
+- `/system`: runtime, policy and audit integrity.
+
+The application portal reads the synthetic book and saved applications created at `/applications/new`.
+Saving an application is free; requesting its appraisal sends the entered loan through the configured model
+backend. Successful results are cached to prevent duplicate charges. Applicant sign-in and document
+uploads are not configured. The local preview should use `JEVLOAN_BACKEND=sim` and a separate
+`JEVLOAN_DB_PATH` when exercising decisions without changing existing audit records.
+
+The dev runtime selects `config/policy/policy_v2.yaml`: eligibility guards, individual KFS disclosure checks,
+and revised coherence, capacity and triage rubrics. Historical replays retain their frozen v1 policy.
+See [the quality-fix results](docs/MODEL_QUALITY_FIXES.md). Compare saved answers without API spending:
+
+```bash
+.venv/bin/python -m jevloan eval compare-policy --run-id acceptance-real-v2 \
+  --split dev --output reports/my-policy-comparison.json
+```
+
+This comparison changes policy routing only. It cannot measure the revised prompts or grant production GO.
+`config/parity_thresholds_v2.yaml` is explicitly post-diagnosis; the original preregistration stays intact.

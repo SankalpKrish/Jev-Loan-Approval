@@ -77,6 +77,11 @@ def _truth(state: dict, qid: str, question: dict) -> bool:
     if qid == "E_memo_matches_grid":
         return _require_bool(qid, e_memo_kfs.memo_matches_grid(state))
     if qid == "E_rate_math_correct":
+        data = question.get("instructions", {}).get("data", {})
+        if "apr_gap_pp" in data:
+            if any(data.get(key) is None for key in ("apr_gap_pp", "apr_tolerance_pp", "memo_rate_pct", "kfs_rate_pct")):
+                raise ValueError(f"{qid}: a rate comparison value is missing")
+            return data["apr_gap_pp"] <= data["apr_tolerance_pp"] and data["memo_rate_pct"] == data["kfs_rate_pct"]
         return _require_bool(qid, e_memo_kfs.rate_math_correct(state))
     if qid == "E_disclosures_complete":
         return _require_bool(qid, e_memo_kfs.disclosures_complete(state))
@@ -111,10 +116,22 @@ def _score(qid: str, state: dict, question: dict) -> int:
     if qid == "C_willingness":
         return c_appraisal.willingness_level(state)
     if qid == "C_capacity":
+        data = question.get("instructions", {}).get("data", {})
+        if "foir_headroom" in data:
+            is_msme = state.get("segment") == "msme_business"
+            band = a_readiness.get(state, "business.dscr_band" if is_msme else "obligations.foir_headroom_pts_band")
+            level = data["dscr" if is_msme else "foir_headroom"].get(band, {}).get(a_readiness.get(state, "income.volatility"))
+            if level is None:
+                raise ValueError(f"{qid}: capacity band or volatility is missing")
+            return level
         return c_appraisal.capacity_level(state)
     if qid == "C_collateral_adequacy":
         return c_appraisal.collateral_level(state)
     if qid == "D_closeness":
+        data = question.get("instructions", {}).get("data", {})
+        if "signed_margins" in data:
+            smallest = min(data["signed_margins"].values())
+            return sum(smallest >= boundary for boundary in (-1, -.3, .3, 1))
         value = d_triage.closeness_level(state)
         return max(0, min(4, int(round(value))))
     raise ValueError(f"no deterministic score baseline is registered for question {qid!r}")

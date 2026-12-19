@@ -1,0 +1,82 @@
+{
+  "kind": "bounded_real_api_smoke_validation",
+  "model": "jev-1.13.0",
+  "policy_version": "policy-2026.10-v2",
+  "paid_requests": 2,
+  "request_cap": 8,
+  "retries": 0,
+  "reported_input_tokens": 11041,
+  "estimated_usd": 0.000463722,
+  "conservative_reserved_usd": 0.0084,
+  "spending_ceiling_usd": 0.05,
+  "price_source": "https://docs.typesafe.ai/models",
+  "reported_token_price_per_million_usd": 0.042,
+  "completed_cases": 2,
+  "planned_cases": 8,
+  "outcome_checks_passed": 1,
+  "question_definition_checks": {
+    "passed": 5,
+    "n": 5
+  },
+  "extra_checks": [
+    {
+      "check": "creation_is_free",
+      "case": "eligible_salaried",
+      "passed": true
+    },
+    {
+      "check": "saved_result_is_cached",
+      "case": "eligible_salaried",
+      "passed": true
+    },
+    {
+      "check": "saved_result_is_cached",
+      "case": "eligible_salaried",
+      "passed": true
+    },
+    {
+      "check": "missing_sanction_evidence_is_rejected_without_call",
+      "case": "eligible_salaried",
+      "passed": true
+    },
+    {
+      "check": "creation_is_free",
+      "case": "self_employed_incoherent_income",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "entries": 8,
+    "first_bad_seq": null,
+    "reason": null
+  },
+  "health": {
+    "backend": "real",
+    "model": "jev-1.13.0",
+    "breaker_state": "closed",
+    "human_only": false,
+    "policy_version": "policy-2026.10-v2",
+    "audit_ok": true
+  },
+  "data_path": "/home/sanku/Projects/GitHub/Jev-Loan-Approval/data/api-validation/policy-v2-live-validation",
+  "completed_utc": "2026-10-01T06:57:13.312447+00:00",
+  "limits": [
+    "Targeted smoke checks, not a representative statistical evaluation or production GO.",
+    "Estimated cost covers only reported usage; the timed-out request may still be charged. The reservation includes both attempts.",
+    "Account balance was not queried; these fixtures do not estimate overall accuracy or fairness.",
+    "A reporting interruption after the first successful call was recovered from the application cache. That model request was not repeated."
+  ],
+  "status": "stopped_on_api_failure",
+  "requests_with_reported_usage": 1,
+  "requests_without_reported_usage": 1,
+  "successful_model_cases": 1,
+  "cases_not_run": [
+    "eligible_msme",
+    "eligible_home",
+    "high_volatility_capacity_deduction",
+    "low_bureau_cannot_be_compensated",
+    "clean_documents_prior_rate_uncertainty",
+    "missing_cooling_off_disclosure"
+  ]
+}

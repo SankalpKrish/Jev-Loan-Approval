@@ -131,8 +131,24 @@ class SegmentC(_M):
         return v
 
 
+class EligibilityLimits(_M):
+    """Non-compensable limits, expressed in the redacted state's band vocabulary."""
+
+    bureau_pass_bands: list[Literal["<600", "600-649", "650-699", "700-749", "750-799", "800+"]] = Field(min_length=1)
+    dpd_pass_bands: list[Literal["0", "1-29", "30-59", "60-89", "90+"]] = Field(min_length=1)
+    max_writeoffs: int = Field(ge=0)
+    ntc_segments: list[Literal["salaried_personal", "self_employed", "msme_business", "secured_home"]]
+    ntc_income_pass_bands: list[Literal["<10k", "10-25k", "25-50k", "50-75k", "75k-1L", "1-2L", "2-5L", ">5L"]] = Field(min_length=1)
+    foir_headroom_pass_bands: list[Literal["<-10", "-10-0", "0-10", "10-20", ">=20"]] = Field(min_length=1)
+    dscr_pass_bands: list[Literal["<1", "1-1.25", "1.25-1.5", "1.5-2", ">2"]] = Field(min_length=1)
+    business_vintage_pass_bands: list[Literal["<1y", "1-2y", "2-5y", "5-10y", ">10y"]] = Field(min_length=1)
+    ltv_headroom_pass_bands: list[Literal["<-5", "-5-0", "0-8", "8-15", ">=15"]] = Field(min_length=1)
+    title_pass_values: list[Literal["clear", "pending_mutation", "disputed"]] = Field(min_length=1)
+
+
 class ModuleC(_M):
     segments: dict[str, SegmentC]
+    eligibility: EligibilityLimits | None = None
 
     @field_validator("segments")
     @classmethod
@@ -151,6 +167,7 @@ class ModuleE(_M):
     fail_if_p_below: float
     deterministic_apr_tolerance_pp: float = Field(ge=0)
     on_fail: Literal["DISBURSAL_BLOCKED"]
+    disclosure_mode: Literal["legacy_aggregate", "per_heading"] = "legacy_aggregate"
 
     @field_validator("fail_if_p_below")
     @classmethod
@@ -201,6 +218,7 @@ class Decline(_M):
 
 class Policy(_M):
     version: str
+    rubric_version: Literal["v1", "v2"] = "v1"
     sha256: str
     owners: dict[str, Owner]
     queues: dict[str, str]

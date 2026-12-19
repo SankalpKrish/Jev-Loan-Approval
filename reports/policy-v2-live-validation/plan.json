@@ -1,0 +1,871 @@
+{
+  "cases": [
+    {
+      "name": "eligible_salaried",
+      "stage": "appraisal",
+      "outcome": "PROCEED_TO_SANCTIONING_AUTHORITY",
+      "expected_answers": {
+        "A_address_proof_valid": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_fields_cohere": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_income_proof_current": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_statements_cover_months": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_identity_coheres": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_salary_matches_employer": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_synthetic_identity_signals": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_capacity": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "C_foir_within_limit": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_income_stable": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_recent_delinquency": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_willingness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_closeness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_doubt_debt_burden": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_income_documentation": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_repayment_history": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_stability": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_thin_file": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        }
+      }
+    },
+    {
+      "name": "self_employed_incoherent_income",
+      "stage": "appraisal",
+      "outcome": "DEFICIENCY_NOTICE",
+      "expected_answers": {
+        "A_address_proof_valid": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_fields_cohere": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "A_income_proof_current": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_statements_cover_months": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_identity_coheres": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_synthetic_identity_signals": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_capacity": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "C_foir_within_limit": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_income_stable": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_recent_delinquency": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_willingness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_closeness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_doubt_debt_burden": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_income_documentation": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_repayment_history": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_stability": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_thin_file": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        }
+      }
+    },
+    {
+      "name": "eligible_msme",
+      "stage": "appraisal",
+      "outcome": "PROCEED_TO_SANCTIONING_AUTHORITY",
+      "expected_answers": {
+        "A_address_proof_valid": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_fields_cohere": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_income_proof_current": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_statements_cover_months": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_gst_bank_consistent": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_identity_coheres": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_synthetic_identity_signals": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_capacity": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "C_foir_within_limit": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_income_stable": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_recent_delinquency": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_willingness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_closeness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_doubt_debt_burden": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_income_documentation": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_repayment_history": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_stability": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_thin_file": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        }
+      }
+    },
+    {
+      "name": "eligible_home",
+      "stage": "appraisal",
+      "outcome": "PROCEED_TO_SANCTIONING_AUTHORITY",
+      "expected_answers": {
+        "A_address_proof_valid": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_fields_cohere": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_income_proof_current": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_statements_cover_months": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_identity_coheres": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_salary_matches_employer": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_synthetic_identity_signals": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_capacity": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "C_collateral_adequacy": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "C_collateral_title_clear": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_foir_within_limit": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_income_stable": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_recent_delinquency": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_willingness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_closeness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_doubt_collateral": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_debt_burden": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_income_documentation": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_repayment_history": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_stability": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_thin_file": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        }
+      }
+    },
+    {
+      "name": "high_volatility_capacity_deduction",
+      "stage": "appraisal",
+      "outcome": "PROCEED_TO_SANCTIONING_AUTHORITY",
+      "expected_answers": {
+        "A_address_proof_valid": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_fields_cohere": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_income_proof_current": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_statements_cover_months": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_identity_coheres": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_salary_matches_employer": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_synthetic_identity_signals": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_capacity": {
+          "type": "score",
+          "score": 3,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 1.0,
+            "4": 0.0
+          },
+          "confidence": 1.0
+        },
+        "C_foir_within_limit": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_income_stable": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_recent_delinquency": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_willingness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_closeness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_doubt_debt_burden": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_income_documentation": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_repayment_history": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_stability": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_thin_file": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        }
+      }
+    },
+    {
+      "name": "low_bureau_cannot_be_compensated",
+      "stage": "appraisal",
+      "outcome": "DECLINE_RECOMMENDED",
+      "expected_answers": {
+        "A_address_proof_valid": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_fields_cohere": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_income_proof_current": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "A_statements_cover_months": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_identity_coheres": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_salary_matches_employer": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "B_synthetic_identity_signals": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_capacity": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "C_foir_within_limit": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_income_stable": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "C_recent_delinquency": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "C_willingness": {
+          "type": "score",
+          "score": 4,
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        "D_closeness": {
+          "type": "score",
+          "score": 1,
+          "probabilities": {
+            "0": 0.0,
+            "1": 1.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0
+          },
+          "confidence": 1.0
+        },
+        "D_doubt_debt_burden": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_income_documentation": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_repayment_history": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_stability": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "D_doubt_thin_file": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        }
+      }
+    },
+    {
+      "name": "clean_documents_prior_rate_uncertainty",
+      "stage": "sanction_docs",
+      "outcome": "DISBURSAL_CLEARED_FOR_HUMAN_SIGNOFF",
+      "expected_answers": {
+        "E_disclosure_apr": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_cooling_off_period": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_fees_and_charges_breakup": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_grievance_redressal_officer": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_penal_charges": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_recovery_agent_policy": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_repayment_schedule": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_total_cost_of_credit": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosures_complete": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_memo_matches_grid": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_rate_math_correct": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        }
+      }
+    },
+    {
+      "name": "missing_cooling_off_disclosure",
+      "stage": "sanction_docs",
+      "outcome": "DISBURSAL_BLOCKED",
+      "expected_answers": {
+        "E_disclosure_apr": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_cooling_off_period": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_fees_and_charges_breakup": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_grievance_redressal_officer": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_penal_charges": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_recovery_agent_policy": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_repayment_schedule": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosure_total_cost_of_credit": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_disclosures_complete": {
+          "type": "noul",
+          "noul": 0.0,
+          "derived_confidence": 1.0
+        },
+        "E_memo_matches_grid": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        },
+        "E_rate_math_correct": {
+          "type": "noul",
+          "noul": 1.0,
+          "derived_confidence": 1.0
+        }
+      }
+    }
+  ],
+  "runtime": {
+    "version": "runtime-v1",
+    "backend": "real",
+    "model": "jev-1.13.0",
+    "timeout_budget_s": 2.0,
+    "max_concurrency": 1,
+    "rate_limit_rpm": 1000,
+    "breaker_failure_threshold": 5,
+    "breaker_cooldown_s": 30.0,
+    "db_path": "/home/sanku/Projects/GitHub/Jev-Loan-Approval/data/api-validation/policy-v2-live-validation/audit.db",
+    "book_path": "/home/sanku/Projects/GitHub/Jev-Loan-Approval/data/api-validation/policy-v2-live-validation/fixtures.jsonl",
+    "policy_path": "config/policy/policy_v2.yaml",
+    "usd_per_million_input_tokens": 0.042,
+    "force_human_review": false
+  },
+  "max_paid_requests": 8,
+  "ceiling_usd": 0.05,
+  "conservative_max_usd": 0.0336
+}

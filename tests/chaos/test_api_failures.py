@@ -26,6 +26,8 @@ from jevloan.jev.chaos import (
 from jevloan.jev.sim_rules import REGISTRY
 from jevloan.jev.simulator import SimulatedJevTransport
 from jevloan.pipeline.runner import build_pipeline
+from jevloan.pipeline.trail import trail_complete
+from jevloan.policy.outcomes import Outcome
 from jevloan.policy.config import load_policy
 
 
@@ -127,11 +129,14 @@ async def test_network_killed_mid_batch_leaves_every_file_with_complete_audit(tm
     results = await asyncio.gather(*tasks)
     try:
         assert len(results) == len(files)
-        for file in files:
+        for file, decision in zip(files, results, strict=True):
             kinds = {row["event_type"] for row in pipeline.audit.trail(file.file_id)}
-            assert kinds >= {"MODEL_FAILURE", "POLICY_OUTCOME", "QUEUED"} or kinds >= {
-                "MODEL_CALL", "POLICY_OUTCOME", "PRICING"
-            }
+            complete, errors = trail_complete(pipeline.audit, file.file_id, ("appraisal",))
+            assert complete, errors
+            if decision.queue is not None:
+                assert "QUEUED" in kinds
+            if decision.outcome == Outcome.PROCEED_TO_SANCTIONING_AUTHORITY:
+                assert "PRICING" in kinds
         assert pipeline.audit.verify().ok
     finally:
         await pipeline.gateway.aclose()

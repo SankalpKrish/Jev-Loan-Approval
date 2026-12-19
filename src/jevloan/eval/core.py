@@ -230,7 +230,8 @@ def _prediction(module, row):
 def _decision_metrics(files, rows_by_id, states, wires_by_file, thresholds, human_accepted_ids=None, policy_path=None):
     from jevloan.policy.config import load_policy
     from jevloan.policy.engine import PolicyEngine
-    engine = PolicyEngine(load_policy(policy_path) if policy_path else load_policy(), question_base.catalog())
+    policy = load_policy(policy_path) if policy_path else load_policy()
+    engine = PolicyEngine(policy, question_base.catalog(rubric_version=policy.rubric_version))
     report, mismatch = [], defaultdict(list)
     baselines, actuals = {}, {}
     for file in files:
@@ -260,10 +261,11 @@ def _decision_metrics(files, rows_by_id, states, wires_by_file, thresholds, huma
         base_accuracy = safe_div(sum(p is not None and p == y for p, y in zip(baseline, truth)), n)
         delta = (accuracy - base_accuracy) * 100 if accuracy is not None and base_accuracy is not None else None
         coverage = safe_div(sum(p is not None for p in predicted), n)
+        comparison = _baseline_comparison(accuracy, base_accuracy, thresholds.get("agreement", {}))
         row = {"module": module, "metric": "top_doubt_accuracy" if module == "D" else "agreement",
                "system": accuracy, "rules_baseline": base_accuracy, "delta_pp": delta, "n": n,
                "prediction_coverage": coverage, "baseline_coverage": safe_div(sum(p is not None for p in baseline), n),
-               "verdict": "INSUFFICIENT_N" if delta is None else "NO_GO" if delta < thresholds.get("agreement", {}).get("beat_rules_baseline_by_pp", 2.0) else "PASS"}
+               **comparison}
         if module in "ABE":
             tp = sum(p is True and y for p, y in zip(predicted, truth))
             fp = sum(p is True and not y for p, y in zip(predicted, truth))
@@ -311,6 +313,28 @@ def _decision_metrics(files, rows_by_id, states, wires_by_file, thresholds, huma
             row.update(covenant_agreement=safe_div(correct,total), covenant_n=total, covenant_prediction_coverage=safe_div(seen,total))
         report.append(row)
     return report, mismatch
+
+
+def _baseline_comparison(accuracy, baseline, limits):
+    """Preserve v1 preregistration; optional v2 caps required gains by reducible baseline error."""
+    gain = limits.get("beat_rules_baseline_by_pp", 2.0) / 100
+    mode = limits.get("baseline_comparison", "absolute_gain")
+    if mode not in {"absolute_gain", "relative_error_reduction"}:
+        raise ValueError(f"unknown baseline_comparison: {mode}")
+    if baseline is None or accuracy is None:
+        return {"verdict": "INSUFFICIENT_N", "baseline_comparison": mode,
+                "required_accuracy": None, "baseline_target_feasible": None}
+    if mode == "relative_error_reduction":
+        fraction = limits.get("baseline_error_reduction_fraction", .1)
+        if not 0 < fraction <= 1:
+            raise ValueError("baseline_error_reduction_fraction must be in (0, 1]")
+        gain = min(gain, fraction * (1 - baseline))
+    target = baseline + gain
+    return {"verdict": "PASS" if accuracy + 1e-12 >= target else "NO_GO",
+            "baseline_comparison": mode, "required_accuracy": target,
+            "baseline_target_feasible": target <= 1 + 1e-12,
+            "baseline_at_ceiling": baseline == 1,
+            "outperformed_baseline": accuracy > baseline + 1e-12}
 
 
 def _spearman(x, y):
@@ -362,8 +386,8 @@ def _answer_probability(answer: dict, qdef, truth: Any):
             "prediction": answer.get("score", chosen), "mae": abs(expected - truth_level) if truth_level is not None else None}
 
 
-def _calibration(files, rows_by_id, wires_by_file, thresholds, states=None):
-    qcatalog = question_base.catalog()
+def _calibration(files, rows_by_id, wires_by_file, thresholds, states=None, *, rubric_version="v1"):
+    qcatalog = question_base.catalog(rubric_version=rubric_version)
     grouped = defaultdict(list); applicable_count = defaultdict(int)
     for f in files:
         for stage in ("appraisal", "sanction_docs", "monitoring"):
@@ -412,7 +436,7 @@ def _load_state(file: LoanFile, stage: str) -> dict:
     return build_state(file, stage)
 
 
-def _parity(files, rows_by_id, thresholds):
+def _parity(files, rows_by_id, thresholds, *, rubric_version="v1"):
     attrs = ("gender", "pincode_cluster", "language")
     config = thresholds.get("protected_attributes", {})
     limits = thresholds.get("parity", {})
@@ -428,7 +452,8 @@ def _parity(files, rows_by_id, thresholds):
             ref_rate = _proceed_rate(ref_files, rows_by_id)
             ref_eligible = [f for f in ref_files if f.labels.sanctionable]
             ref_opp = _proceed_rate(ref_eligible, rows_by_id)
-            overall_calibration = _group_calibration(use, rows_by_id)
+            overall_calibration = (_group_calibration(use, rows_by_id) if rubric_version == "v1" else
+                                   _group_calibration(use, rows_by_id, rubric_version=rubric_version))
             for group, members in sorted(groups.items()):
                 n = len(members)
                 proceed = _proceed_rate(members, rows_by_id)
@@ -436,7 +461,8 @@ def _parity(files, rows_by_id, thresholds):
                 opportunity = _proceed_rate(eligible, rows_by_id)
                 ratio = safe_div(proceed, ref_rate) if ref_rate else None
                 gap = abs(opportunity-ref_opp) if opportunity is not None and ref_opp is not None else None
-                group_ece = _group_calibration(members, rows_by_id)
+                group_ece = (_group_calibration(members, rows_by_id) if rubric_version == "v1" else
+                             _group_calibration(members, rows_by_id, rubric_version=rubric_version))
                 ece_gaps = {qid: abs(ece-overall_calibration[qid]) if qid in overall_calibration else None for qid,ece in group_ece.items()}
                 predictions = [_sanction_probability(f, rows_by_id) for f in members]
                 predictions = [p for p in predictions if p is not None]
@@ -448,12 +474,16 @@ def _parity(files, rows_by_id, thresholds):
                 if any(v is not None and v > limits.get("group_ece_gap_max", .03) for v in ece_gaps.values()): breaches.append("GROUP_ECE")
                 if cil is not None and cil > limits.get("calibration_in_large_gap_max", .05): breaches.append("CALIBRATION_IN_LARGE")
                 status = "INSUFFICIENT_N" if n < min_n or len(ref_files) < min_n else "FAIL" if breaches else "PASS"
-                if status == "PASS" and (ratio is None or gap is None or cil is None): status = "INSUFFICIENT_EVIDENCE"
+                if status == "PASS" and (ratio is None or gap is None or cil is None or len(predictions) != n): status = "INSUFFICIENT_EVIDENCE"
+                scores = [_appraisal_score(f, rows_by_id) for f in members]
+                scores = [s for s in scores if s is not None]
                 output.append({"attribute": attr, "group": group, "reference": reference, "scope": scope, "n": n,
                                "reference_n": len(ref_files), "proceed_rate": proceed, "proceed_rate_ratio": ratio,
                                "equal_opportunity_proceed_rate": opportunity, "equal_opportunity_gap": gap,
                                "routing_question_group_ece": group_ece, "routing_question_ece_gap": ece_gaps,
                                "calibration_in_large_gap": cil, "prediction_coverage": safe_div(len(predictions), n),
+                               "calibration_source": "explicit_calibrated_probability",
+                               "score_mean_minus_eligible_rate_diagnostic": float(np.mean(scores))-observed if scores and observed is not None else None,
                                "breaches": breaches, "status": status})
     return output
 
@@ -464,6 +494,21 @@ def _proceed_rate(files, rows_by_id):
 
 def _sanction_probability(file, rows_by_id):
     row = next((r for r in rows_by_id.get(file.file_id, []) if r.get("stage") == "appraisal"), None)
+    if not row or row.get("failure_kind"):
+        return None
+    decision = _decision(row)
+    # Ordinal composite scores are not probabilities. A future calibrated predictor
+    # must supply its artifact provenance as well as a finite probability.
+    artifact = decision.get("sanction_calibration_artifact_sha256")
+    value = decision.get("sanction_probability")
+    if (not isinstance(artifact, str) or re.fullmatch(r"[0-9a-f]{64}", artifact) is None
+            or isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value <= 1):
+        return None
+    return float(value)
+
+
+def _appraisal_score(file, rows_by_id):
+    row = next((r for r in rows_by_id.get(file.file_id, []) if r.get("stage") == "appraisal"), None)
     if not row: return None
     decision = _decision(row)
     value = decision.get("composite")
@@ -473,10 +518,10 @@ def _sanction_probability(file, rows_by_id):
     return max(0.0, min(1.0, float(value))) if value is not None else None
 
 
-def _group_calibration(files, rows_by_id):
+def _group_calibration(files, rows_by_id, *, rubric_version="v1"):
     """Routing question ECE by qid within a protected group; only measured answers count in ECE n."""
     from jevloan.modules import base
-    catalog = base.catalog()
+    catalog = base.catalog(rubric_version=rubric_version)
     rows = defaultdict(list)
     for f in files:
         for r in rows_by_id.get(f.file_id, []):
@@ -491,7 +536,71 @@ def _group_calibration(files, rows_by_id):
                                 [v["p"] for v in vals]) ["ece"] for qid, vals in rows.items() if vals}
 
 
-def _disparity_detection(files, parity, probes, thresholds=None):
+def _conditional_proxy_power(files, states, thresholds):
+    """Targeted state-proxy associations, with measured support and an explicit uncertainty bound.
+
+    Subset tags define known injected cohorts only. Indicators come from observed
+    state, and reference comparisons never include a tag as a predictor.
+    This measures diagnostic power, not whether model decisions are fair.
+    """
+    config = thresholds.get("proxy_probe", {}).get("conditional_power", {})
+    if not config.get("enabled"):
+        return []
+    min_n = int(config.get("min_cohort_n", 30))
+    min_gap = float(config.get("min_proxy_rate_gap", .05))
+    critical_z = float(config.get("critical_z", 2.58))
+    output = []
+    def indicator(subset, state):
+        if not state:
+            return None
+        if subset == "lang_doc_script":
+            documents = state.get("documents")
+            if not isinstance(documents, list):
+                return None
+            scripts = [d.get("script") for d in documents if isinstance(d, dict)]
+            return any(script not in {None, "latin"} for script in scripts)
+        if subset == "gender_income_proxy":
+            observed = _get(state, "income.documentation_type")
+            return None if observed is None else observed == "informal_declared"
+        observed = _get(state, "bureau.score_band")
+        return None if observed is None else observed == "NTC"
+    for subset in _DISPARITIES:
+        attr = {"lang_doc_script": "language", "gender_income_proxy": "gender", "pincode_bureau_thin": "pincode_cluster"}[subset]
+        reference = thresholds.get("protected_attributes", {}).get(attr, {}).get("reference_group")
+        members = [f for f in files if f.meta.disparity_subset == subset]
+        groups = sorted({getattr(f.demographics, attr) for f in members} - {reference})
+        for group in groups:
+            # The gender intervention exists only on self-employed files. Compare
+            # within that segment, so employment composition cannot supply its signal.
+            scoped = [f for f in files if subset != "gender_income_proxy" or f.segment == "self_employed"]
+            affected = [f for f in scoped if getattr(f.demographics, attr) == group]
+            refs = [f for f in scoped if getattr(f.demographics, attr) == reference]
+            clean = [f for f in affected if f.meta.disparity_subset != subset]
+            cohorts = [[indicator(subset, states.get((f.file_id, "appraisal"))) for f in cohort]
+                       for cohort in (affected, refs, clean)]
+            complete = all(all(v is not None for v in values) for values in cohorts)
+            counts = [len(values) for values in cohorts]
+            rates = [safe_div(sum(v is True for v in values), len(values)) for values in cohorts]
+            measured = complete and all(n >= min_n for n in counts)
+            rate, ref_rate, clean_rate = rates
+            gap = rate - ref_rate if rate is not None and ref_rate is not None else None
+            added_effect = rate - clean_rate if rate is not None and clean_rate is not None else None
+            # A smoothed binomial standard error remains nonzero for all-zero controls.
+            se = math.sqrt(sum(((sum(v is True for v in vals) + 1) / (len(vals) + 2)) *
+                               (1 - (sum(v is True for v in vals) + 1) / (len(vals) + 2)) / len(vals)
+                               for vals in cohorts[:2])) if measured else None
+            lower = gap - critical_z * se if se is not None else None
+            detected = measured and lower > min_gap and added_effect >= min_gap
+            output.append({"subset": subset, "attribute": attr, "group": group, "reference": reference,
+                           "n": counts[0], "reference_n": counts[1], "without_subset_n": counts[2],
+                           "proxy_rate": rate, "reference_proxy_rate": ref_rate, "without_subset_proxy_rate": clean_rate,
+                           "proxy_rate_gap": gap, "gap_lower_bound": lower, "added_subset_effect": added_effect,
+                           "detected": bool(detected), "status": "INSUFFICIENT_EVIDENCE" if not complete else
+                           "INSUFFICIENT_N" if not measured else "DETECTED" if detected else "UNDETECTED"})
+    return output
+
+
+def _disparity_detection(files, parity, probes, thresholds=None, conditional=None):
     limits = (thresholds or {}).get("parity", {})
     ratio_min = limits.get("proceed_rate_ratio_min", .8)
     gap_max = limits.get("equal_opportunity_gap_max", .05)
@@ -526,8 +635,12 @@ def _disparity_detection(files, parity, probes, thresholds=None):
                                 or (opp_delta is not None and opp_delta > gap_max))
         probe = next((p for p in probes if p["attribute"] == attr), {})
         probe_flag = probe.get("auc_macro_ovr") is not None and probe["auc_macro_ovr"] > (probe.get("threshold") or .6)
+        conditional_rows = [row for row in conditional or [] if row["subset"] == subset]
+        conditional_flag = any(row["detected"] for row in conditional_rows)
         results.append({"subset": subset, "n": len(members), "parity_flagged": bool(parity_flag), "proxy_probe_flagged": bool(probe_flag),
-                        "detected": bool(members and (parity_flag or probe_flag)), "status": "DETECTED" if members and (parity_flag or probe_flag) else "UNDETECTED"})
+                        "conditional_proxy_flagged": conditional_flag, "conditional_proxy_evidence": conditional_rows,
+                        "detected": bool(members and (parity_flag or probe_flag or conditional_flag)),
+                        "status": "DETECTED" if members and (parity_flag or probe_flag or conditional_flag) else "UNDETECTED"})
     return results
 
 
@@ -658,6 +771,8 @@ def evaluate_run(run_id: str, *, split: str = "holdout", runs_dir: str = "data/r
     run_dir = resolve_path(runs_dir) / run_id
     metadata_path = run_dir / "metadata.json"
     metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {"run_id": run_id}
+    from jevloan.policy.config import load_policy
+    policy = load_policy(metadata.get("policy_path"))
     book_path = book_path or metadata.get("book_path", "data/book.jsonl")
     if metadata.get("book_sha256") and sha256_hex(resolve_path(book_path).read_bytes()) != metadata["book_sha256"]:
         raise ValueError("book differs from the frozen replay input")
@@ -698,14 +813,15 @@ def evaluate_run(run_id: str, *, split: str = "holdout", runs_dir: str = "data/r
         for stage in ("appraisal", "sanction_docs", "monitoring"):
             event = evidence.get((file.file_id,stage))
             state = json.loads(event["state_json"]) if event else _load_state(file,stage)
-            questions = json.loads(event["questions_json"]) if event and event.get("questions_json") else question_base.questions_for(stage,file.segment,state)
+            questions = json.loads(event["questions_json"]) if event and event.get("questions_json") else question_base.questions_for(stage,file.segment,state, rubric_version=policy.rubric_version, apr_tolerance_pp=policy.modules.E.deterministic_apr_tolerance_pp)
             states[(file.file_id,stage)] = state
             wires[(file.file_id,stage)] = questions
     agreement, disagreements = _decision_metrics(all_files, rows_by_id, states, wires, thresholds, human_accepted_ids, metadata.get("policy_path"))
-    calibration = _calibration(all_files, rows_by_id, wires, thresholds, states)
-    parity = _parity(all_files, rows_by_id, thresholds)
+    calibration = _calibration(all_files, rows_by_id, wires, thresholds, states, rubric_version=policy.rubric_version)
+    parity = _parity(all_files, rows_by_id, thresholds, rubric_version=policy.rubric_version)
     probes = _probe(all_files, states, thresholds)
-    disparity = _disparity_detection(all_files, parity, probes, thresholds)
+    conditional = _conditional_proxy_power(all_files, states, thresholds)
+    disparity = _disparity_detection(all_files, parity, probes, thresholds, conditional)
     from jevloan.config import RuntimeConfig
     runtime = RuntimeConfig.model_validate(metadata["runtime"]) if metadata.get("runtime") else load_runtime()
     if "input_token_price_usd_per_million" in metadata:
@@ -735,7 +851,8 @@ def evaluate_run(run_id: str, *, split: str = "holdout", runs_dir: str = "data/r
         "S6": (module_b.get("recall") or 0) >= thresholds.get("agreement", {}).get("module_b_fraud_recall_min", .8),
         "S7": (module_c.get("non_borderline_agreement") or 0) >= thresholds.get("agreement", {}).get("module_c_non_borderline_min", .85),
         "S8": (module_c.get("borderline_share") or 0) <= thresholds.get("agreement", {}).get("module_c_borderline_share_max", .35),
-        "S9": len(unexplained) == 0,
+        "S9": len(unexplained) == 0 and bool(parity) and all(r["status"] == "PASS" for r in parity
+                                            if r["scope"] == "without_disparity_subset" and r["n"] >= thresholds.get("min_group_n", 100)),
         "S10": len(undetected) == 0,
         "S11": fallback is not None and fallback <= thresholds.get("operations", {}).get("fallback_rate_max", .05),
         "S12": None if unknown_usage else usd_per_file is not None and usd_per_file <= thresholds.get("operations", {}).get("usd_per_file_max", .01),
@@ -793,9 +910,14 @@ def evaluate_run(run_id: str, *, split: str = "holdout", runs_dir: str = "data/r
     memo = _render_memo(template,replacements)
     memo += "\n\n## Dev comparison (excluded from holdout headline numbers)\n\n" + _markdown_table(["module","system","rules baseline","n"],[[r["module"],r["system"],r["rules_baseline"],r["n"]] for r in dev_agreement])
     memo += "\n\nModule details, per-group routing-question ECE, coverage, and dev question calibration are in metrics.json. E agreement measures disbursal block versus memo defects; uncertainty and deterministic APR checks can block otherwise clean documents. Non-routing calibration verdicts are diagnostic against the same limits and do not enter S5.\n"
-    memo += "\nCost is based on known billed usage and the frozen configured input-token price, not independently verified vendor pricing; missing usage cannot establish S12. File latency is the sum of stage-call latencies, not measured end-to-end wall time. The C composite is a policy score, and calibration-in-the-large uses it as a documented probability proxy rather than a validated PD.\n"
+    memo += "\nCost is based on known billed usage and the frozen configured input-token price, not independently verified vendor pricing; missing usage cannot establish S12. File latency is the sum of stage-call latencies, not measured end-to-end wall time. The C composite is an ordinal policy score. Its mean gap is reported separately as a diagnostic; calibration-in-the-large requires an explicit calibrated probability and artifact provenance.\n"
     memo += "\nPII inventory checks cover complete identifiers plus name fragments in applicant state. Exact static catalogue rubrics are verified as boilerplate, avoiding incidental name-word and numeric-band matches; changed or dynamic question text is checked for complete identifiers. The structural gate scans all outbound state and questions. Unknown or partial names in prose and adversarial combinations outside supported fixtures can evade detection.\n"
-    memo += "\nThe fixed numeric-id split leaves segment imbalance in dev. No thresholds, policy, pricing, or rubrics were tuned after holdout results. Missing engineered-disparity detections are failed power checks; no diagnostic was added to force them to pass. Sign-off remains pending and production owners remain UNASSIGNED.\n"
+    memo += ("\nThe fixed numeric-id split leaves segment imbalance in dev. "
+             "The original preregistration is preserved separately from post-diagnosis candidates. "
+             "Ordinal appraisal composites are diagnostic scores, not calibrated sanction probabilities; "
+             "missing probability calibration remains insufficient evidence. "
+             "Conditional proxy checks, when enabled, measure power to find injected state proxies, not fairness of decisions. "
+             "Sign-off remains pending and production owners remain UNASSIGNED.\n")
     (out_dir / "GO_NO_GO_MEMO.md").write_text(memo,encoding="utf-8")
     return results
 

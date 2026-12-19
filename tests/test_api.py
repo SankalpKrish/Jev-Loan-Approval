@@ -167,3 +167,80 @@ def test_personal_identifiers_in_reviewer_notes_never_enter_audit(tmp_path):
         assert response.status_code == 422
         entry = client.get(f"/api/v1/files/{file_id}/trail").text
         assert "ABCDE1234F" not in entry
+
+
+def test_frontend_routes_and_application_portal_do_not_expose_identifiers(tmp_path):
+    app, _, _ = _app(tmp_path)
+    file = generate_book(2, 29)[0]
+    with TestClient(app) as client:
+        assert client.get('/', follow_redirects=False).headers['location'] == '/review'
+        portal = client.get('/applications')
+        assert portal.status_code == 200
+        assert file.file_id in portal.text
+        for identifier in (file.applicant.pan, file.applicant.aadhaar, file.applicant.email, file.applicant.phone):
+            assert identifier not in portal.text
+        assert file.file_id in client.get('/applications', params={'q': file.file_id}).text
+        assert 'No applications found' in client.get('/applications', params={'q': 'missing'}).text
+        assert client.get('/applications', params={'page': 0}).status_code == 422
+        system = client.get('/system').text
+        assert 'Review work' in system
+        assert 'Audit trail' in system
+        assert client.get('/static/app.css').status_code == 200
+        assert client.get('/static/app.js').status_code == 200
+
+
+def test_frontend_history_tracks_recorded_decisions_and_case_audit(tmp_path):
+    app, _, _ = _app(tmp_path)
+    file_id = generate_book(2, 29)[0].file_id
+    with TestClient(app) as client:
+        client.post(f'/api/v1/files/{file_id}/score')
+        item = client.get('/api/v1/queue').json()['items'][0]
+        assert file_id in client.get('/applications').text
+        assert 'In review' in client.get('/applications').text
+        page = client.get(f'/review/{item["id"]}').text
+        assert 'Audit trail' in page
+        assert 'Model Failure' in page
+        code = next(iter(load_policy().reason_codes_for(item['queue'])))
+        assert client.post(f'/api/v1/queue/{item["id"]}/decision', json={
+            'decision': 'modify', 'reason_code': code, 'reviewer_id': 'Frontend reviewer',
+        }).status_code == 200
+        history = client.get('/history').text
+        assert file_id in history
+        assert 'Frontend reviewer' in history
+        assert 'Recorded by' in client.get(f'/review/{item["id"]}').text
+        assert 'Decision recorded' in client.get('/applications').text
+
+
+def test_metrics_endpoint_reports_processed_work_not_only_configuration(tmp_path):
+    app, _, _ = _app(tmp_path, force_human=False)
+    file_id = generate_book(2, 29)[0].file_id
+    with TestClient(app) as client:
+        empty = client.get('/api/v1/metrics')
+        assert empty.status_code == 200
+        body = empty.json()
+        assert body['files'] == 2
+        assert body['queue']['open'] == 0
+        assert body['audit']['entries'] == 0
+
+        client.post(f'/api/v1/files/{file_id}/score')
+        after = client.get('/api/v1/metrics').json()
+        # Real processing shows up as audit volume, whatever the simulator decided.
+        assert after['audit']['entries'] > 0
+        assert after['audit']['files'] == 1
+        assert after['audit']['by_event']['MODEL_CALL'] == 1
+        assert after['audit']['input_tokens'] > 0
+        assert after['audit']['mean_latency_ms'] is not None
+        assert after['queue']['total'] == 1
+        assert sum(after['queue']['by_queue'][q]['open'] for q in after['queue']['by_queue']) == 1
+        assert after['audit']['first_ts'] <= after['audit']['last_ts']
+
+        item = client.get('/api/v1/queue').json()['items'][0]
+        code = next(iter(load_policy().reason_codes_for(item['queue'])))
+        assert client.post(f"/api/v1/queue/{item['id']}/decision", json={
+            'decision': 'modify', 'reason_code': code, 'reviewer_id': 'Metrics reviewer',
+        }).status_code == 200
+        decided = client.get('/api/v1/metrics').json()
+        assert decided['queue']['decided'] == 1
+        assert decided['queue']['decisions']['modify'] == 1
+        assert decided['audit']['by_event']['HUMAN_DECISION'] == 1
+        assert decided['audit']['reviewers'] == 1

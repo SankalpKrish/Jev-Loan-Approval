@@ -108,7 +108,8 @@ async def replay(
         "policy_version": active.policy_version,
         "pricing_version": active.pricing.version,
         "input_token_price_usd_per_million": runtime.usd_per_million_input_tokens,
-        "policy_path": "config/policy/policy_v1.yaml",
+        "policy_path": runtime.policy_path,
+        "rubric_version": active.policy.rubric_version if active.policy is not None else "v1",
         "book_path": str(source),
         "book_n": len(book_files),
         "processed_n": len(files),
@@ -119,8 +120,10 @@ async def replay(
         "started_ts": datetime.now(UTC).isoformat(),
         "processed_file_ids": [file.file_id for file in files],
     }
-    for name, config_path in (("policy", "config/policy/policy_v1.yaml"), ("pricing", "config/pricing/pricing_v1.yaml")):
+    for name, config_path in (("policy", runtime.policy_path), ("pricing", "config/pricing/pricing_v1.yaml")):
         contents = resolve_path(config_path).read_bytes()
+        if name == "policy" and active.policy is not None and sha256_hex(contents) != active.policy.sha256:
+            raise ValueError("runtime policy_path does not match the pipeline policy; cannot freeze an incorrect policy")
         frozen = run_dir / f"{name}.yaml"
         frozen.write_bytes(contents)
         metadata[f"{name}_path"] = str(frozen)

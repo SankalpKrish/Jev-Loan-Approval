@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-10-01T07:09:15.411363+00:00",
+  "runtime": {
+    "version": "runtime-v1",
+    "backend": "real",
+    "model": "jev-1.13.0",
+    "timeout_budget_s": 15,
+    "max_concurrency": 1,
+    "rate_limit_rpm": 1000,
+    "breaker_failure_threshold": 5,
+    "breaker_cooldown_s": 30.0,
+    "db_path": "data/jevloan.db",
+    "book_path": "data/book.jsonl",
+    "policy_path": "config/policy/policy_v2.yaml",
+    "usd_per_million_input_tokens": 0.042,
+    "force_human_review": false
+  },
+  "normal_timeout_seconds": 2.0,
+  "maximum_paid_requests": 2,
+  "retries": 0,
+  "conservative_cost_ceiling_usd": 0.0084,
+  "baseline_audit_sequence": 4,
+  "price_source": "https://docs.typesafe.ai/models",
+  "completed_utc": "2026-10-01T07:15:10.823113+00:00",
+  "paid_requests": 2,
+  "reported_input_tokens": 22118,
+  "requests_without_reported_usage": 0,
+  "estimated_usd": 0.000928956,
+  "conservative_reserved_usd": 0.0084,
+  "shutdown_usage_recovered_from_ledger": true
+}

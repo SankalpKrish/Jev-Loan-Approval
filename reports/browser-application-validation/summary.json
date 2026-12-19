@@ -1,0 +1,40 @@
+{
+  "kind": "browser_created_real_jev_application_validation",
+  "completed_utc": "2026-10-01T07:15:10.823113+00:00",
+  "browser": "T3 collaborative browser",
+  "creation_and_appraisal_submitted_via_browser_buttons": true,
+  "model": "jev-1.13.0",
+  "policy_version": "policy-2026.10-v2",
+  "paid_requests": 2,
+  "retries": 0,
+  "reported_input_tokens": 22118,
+  "estimated_usd": 0.000928956,
+  "conservative_ceiling_usd": 0.0084,
+  "price_per_million_input_tokens_usd": 0.042,
+  "price_source": "https://docs.typesafe.ai/models",
+  "outcome_checks_passed": 2,
+  "saved_results_reopened_in_browser_without_new_inference": true,
+  "demo_timeout_seconds": 15,
+  "normal_timeout_seconds": 2.0,
+  "each_measured_model_latency_under_normal_deadline": true,
+  "preview_restored_to_simulator": true,
+  "health_after_restoring_preview": {
+    "backend": "sim",
+    "model": "jev-latest",
+    "breaker_state": "closed",
+    "human_only": false,
+    "policy_version": "policy-2026.10-v2",
+    "audit_ok": true
+  },
+  "audit": {
+    "ok": true,
+    "entries": 12,
+    "first_bad_seq": null,
+    "reason": null
+  },
+  "limitations": [
+    "Synthetic applications; outcomes are advisory and require a named human decision.",
+    "Cost is estimated from reported usage and published pricing; account balance was not queried.",
+    "Two examples do not measure overall model accuracy or fairness."
+  ]
+}

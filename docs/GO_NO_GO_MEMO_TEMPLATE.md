@@ -1,4 +1,4 @@
-# Go / no-go memo: Jev loan appraisal support
+# Go / no-go memo: Auditr loan appraisal support
 
 > This template was written on 2026-09-29, before any evaluation ran. Thresholds come from
 > `config/parity_thresholds.yaml` (version `prereg-2026.09.29-v1`). The harness fills every

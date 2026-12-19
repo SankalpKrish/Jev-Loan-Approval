@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ file.file_id }} · Auditr{% endblock %}
+{% block content %}
+<a href="/applications" class="text-link">← Applications</a>
+<div class="page-heading"><div><h1>{{ file.file_id }}</h1><p>{{ file.segment|replace('_',' ')|title }} · Created from your loan details</p></div><span class="badge neutral">Synthetic scenario</span></div>
+<div class="detail-layout"><div>
+<section class="queue-panel detail-section"><h2>Application details</h2><dl class="application-facts">
+<div><dt>Requested amount</dt><dd>₹{{ '{:,}'.format(file.application.loan_amount_inr) }}</dd></div>
+<div><dt>Tenure</dt><dd>{{ file.application.tenure_months }} months</dd></div>
+<div><dt>Illustrative annual rate</dt><dd>{{ record.inputs.annual_rate_pct }}%</dd></div>
+<div><dt>Calculated proposed EMI</dt><dd>₹{{ '{:,}'.format(file.obligations.proposed_emi_inr) }}</dd></div>
+<div><dt>Verified monthly income</dt><dd>₹{{ '{:,}'.format(file.income.verified_monthly_income_inr) }}</dd></div>
+<div><dt>Existing monthly EMI</dt><dd>₹{{ '{:,}'.format(file.obligations.existing_emi_inr) }}</dd></div>
+<div><dt>{{ 'Debt service coverage' if file.segment == 'msme_business' else 'Fixed obligations / income' }}</dt><dd>{{ '%.2f'|format(dscr) ~ '×' if file.segment == 'msme_business' else '%.1f'|format(foir) ~ '%' }}</dd></div>
+<div><dt>Bureau score</dt><dd>{{ file.bureau.score if file.bureau.score is not none else 'New to credit' }}</dd></div>
+{% if file.property %}<div><dt>Loan / property value</dt><dd>{{ '%.1f'|format(file.property.ltv) }}%</dd></div>{% endif %}
+</dl><details class="intake-details"><summary>All entered details</summary><dl class="application-facts">{% for key, value in record.inputs.items() %}<div><dt>{{ key|replace('_',' ')|capitalize }}</dt><dd>{% if value is mapping %}{% for name, entry in value.items() %}{{ name|replace('_',' ') }}: {{ entry }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% elif value is none %}Not provided{% elif value is sameas true %}Yes{% elif value is sameas false %}No{% else %}{{ value }}{% endif %}</dd></div>{% endfor %}</dl></details></section>
+{% if result %}
+<section class="queue-panel detail-section"><h2>Advisory appraisal</h2><p class="result-outcome">{{ result.outcome|replace('_',' ')|capitalize }}</p><p class="muted">{{ result.disclaimer }}</p>
+{% if result.model.failure %}<div class="notice"><p>No successful model output was recorded. {{ result.model.failure|replace('_',' ')|capitalize }}. The case is routed to human review.</p></div>{% endif %}
+{% if result.reasons and result.outcome != 'PROCEED_TO_SANCTIONING_AUTHORITY' %}<ul class="reason-list">{% for reason in result.reasons %}<li>{{ reason.text }}</li>{% endfor %}</ul>{% endif %}
+{% if result.modules %}<div class="table-wrap"><table><thead><tr><th>Module</th><th>Assessment</th><th>Score</th></tr></thead><tbody>{% for name, module in result.modules.items() %}<tr><td>{{ name }}</td><td>{{ module.outcome|replace('_',' ')|capitalize }}</td><td>{{ '%.3f'|format(module.score) if module.score is not none else '—' }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<p class="muted policy-note">{{ 'Offline simulator' if result.model.backend == 'sim' else 'Jev model' }} · {{ result.model.version or 'No model response' }}{% if result.model.input_tokens is not none %} · {{ '{:,}'.format(result.model.input_tokens) }} input tokens{% endif %}</p>
+{% if result.review_url %}<a href="{{ result.review_url }}" class="button secondary">Open human review {{ icon('arrow',16) }}</a>{% endif %}
+</section>
+<section class="queue-panel detail-section"><h2>Model probabilities and confidence</h2><p class="muted">Saved answers for this application's most recent appraisal.</p>{% if result.probabilities %}<div class="table-wrap"><table class="probability-table"><thead><tr><th>Question</th><th>Probability or score distribution</th><th>Confidence</th></tr></thead><tbody>{% for row in result.probabilities %}<tr><td>{{ row.qid }}</td><td>{% if row.probability is mapping %}{% for level, p in row.probability.items() %}<span class="distribution">{{ level }}: {{ '%.3f'|format(p) }}</span>{% endfor %}{% else %}{{ '%.3f'|format(row.probability) }}{% endif %}</td><td>{{ '%.3f'|format(row.confidence) }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No successful model answer is recorded for this stage.</p>{% endif %}</section>
+{% endif %}
+</div><aside class="decision-panel intake-help"><h2>{{ 'Saved appraisal' if result else 'Request an appraisal' }}</h2>
+{% if record.status == 'scoring' %}<p role="status">An appraisal has already started. Refresh this page to check for its saved result. Refreshing does not make another model call.</p>
+{% elif not result or result.model.failure %}<p class="muted">{% if backend == 'real' %}This starts one paid Jev API request using the saved loan details.{% else %}This uses the offline simulator and no paid API credits.{% endif %}</p><button class="button primary full application-score" data-file="{{ file.file_id }}" data-retry="{{ 'true' if record.status == 'error' else 'false' }}">{{ 'Retry appraisal' if record.status == 'error' else 'Request appraisal' }} {{ icon('arrow',16) }}</button>{% if record.status == 'error' %}<p class="decision-footnote">Retrying starts a new attempt and may use credits.</p>{% endif %}
+{% else %}<p class="muted">This result is saved. Reopening the application uses no model credits.</p>{% endif %}
+<div id="score-error" class="form-error" role="alert" hidden></div><p class="decision-footnote">{{ disclaimer }}</p><a href="/applications/new" class="text-link">Create another application</a></aside></div>
+{% endblock %}

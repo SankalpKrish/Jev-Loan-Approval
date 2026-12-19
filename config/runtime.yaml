@@ -15,6 +15,7 @@ breaker_cooldown_s: 30.0
 
 db_path: data/jevloan.db        # audit log + human queue (relative paths resolve against the repo root)
 book_path: data/book.jsonl
+policy_path: config/policy/policy_v2.yaml   # versioned candidate; historical evaluations keep their frozen v1
 
 usd_per_million_input_tokens: 0.042
 force_human_review: false       # kill switch: true sends every file to the human queue without calling Jev

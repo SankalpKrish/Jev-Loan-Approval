@@ -92,7 +92,9 @@ class Pipeline:
                 "decision='accept' and detail_json.sanction_authorized=true"
             )
 
-        state, questions = await asyncio.to_thread(_prepare_stage, file, stage)
+        rubric_version = self.policy.rubric_version if self.policy is not None else "v1"
+        apr_tolerance = self.policy.modules.E.deterministic_apr_tolerance_pp if self.policy is not None else .1
+        state, questions = await asyncio.to_thread(_prepare_stage, file, stage, rubric_version, apr_tolerance)
         call = await self.gateway.ask(
             file_id=file.file_id,
             segment=file.segment,
@@ -167,10 +169,10 @@ class Pipeline:
         return results
 
 
-def _prepare_stage(file: LoanFile, stage: str) -> tuple[dict, dict]:
+def _prepare_stage(file: LoanFile, stage: str, rubric_version: str = "v1", apr_tolerance_pp: float = .1) -> tuple[dict, dict]:
     """Keep redaction and rubric preparation from delaying in-flight model responses."""
     state = build_state(file, stage)
-    return state, module_base.questions_for(stage, file.segment, state)
+    return state, module_base.questions_for(stage, file.segment, state, rubric_version=rubric_version, apr_tolerance_pp=apr_tolerance_pp)
 
 
 def _bureau_band(score: int | None) -> str:
@@ -181,12 +183,12 @@ def _bureau_band(score: int | None) -> str:
 
 def build_pipeline(runtime: RuntimeConfig, *, transport: Any = None) -> Pipeline:
     """Load configured W2 components and wire a ready-to-run pipeline."""
-    policy = load_policy()
+    policy = load_policy(runtime.policy_path)
     pricing = load_pricing()
     audit = AuditLog(resolve_path(runtime.db_path))
     from jevloan.modules.base import catalog
 
-    policy_engine = PolicyEngine(policy, catalog(), load_grid(), load_disclosures())
+    policy_engine = PolicyEngine(policy, catalog(rubric_version=policy.rubric_version), load_grid(), load_disclosures())
     gate = PIIGate()
     gateway = JevGateway(runtime, audit, gate, transport=transport)
     queue = HumanQueue(resolve_path(runtime.db_path), audit, policy=policy)

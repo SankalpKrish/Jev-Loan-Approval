@@ -1,0 +1,1362 @@
+[
+  {
+    "file_id": "APP-3E3F6FFBDAD8",
+    "url": "http://localhost:8000/applications/APP-3E3F6FFBDAD8",
+    "inputs": {
+      "active_loans": 1,
+      "address_proof_age_months": 0,
+      "address_shared_with_other_apps": 0,
+      "age_years": 35,
+      "annual_rate_pct": 12.0,
+      "avg_monthly_credits_inr": 75000,
+      "bank_months_covered": 12,
+      "bank_most_recent_month_age": 0,
+      "bureau_history_months": 48,
+      "bureau_history_vs_age_consistent": true,
+      "bureau_score": 750,
+      "declared_monthly_income_inr": 75000,
+      "email_domain_type": "free",
+      "emi_bounces_6m": 0,
+      "employment_type": "salaried",
+      "enquiries_6m": 1,
+      "existing_emi_inr": 5000,
+      "gst": null,
+      "income_history_months": 24,
+      "income_proof_age_months": 0,
+      "income_volatility_cv": 0.1,
+      "loan_amount_inr": 500000,
+      "max_dpd_12m": 0,
+      "pan_aadhaar_linked": true,
+      "phone_vintage_months": 48,
+      "property": null,
+      "segment": "salaried_personal",
+      "tenure_months": 36,
+      "verified_monthly_income_inr": 75000,
+      "writeoffs_or_settlements": 0,
+      "years_in_job_or_business": 5.0
+    },
+    "expected_outcome": "PROCEED_TO_SANCTIONING_AUTHORITY",
+    "outcome_passed": true,
+    "saved_result": {
+      "file_id": "APP-3E3F6FFBDAD8",
+      "segment": "salaried_personal",
+      "stage": "appraisal",
+      "outcome": "PROCEED_TO_SANCTIONING_AUTHORITY",
+      "queue": null,
+      "closeness": null,
+      "top_reason": null,
+      "modules": {
+        "A": {
+          "outcome": "pass",
+          "score": 0.98,
+          "band": null,
+          "low_confidence": false,
+          "reasons": []
+        },
+        "B": {
+          "outcome": "clear",
+          "score": 0.94,
+          "band": null,
+          "low_confidence": false,
+          "reasons": []
+        },
+        "C": {
+          "outcome": "pass",
+          "score": 0.99225,
+          "band": "pass",
+          "low_confidence": false,
+          "reasons": [
+            {
+              "qid": "C_foir_within_limit",
+              "p": 0.98,
+              "confidence": 0.96,
+              "text": "Debt burden is above the segment limit"
+            },
+            {
+              "qid": "C_recent_delinquency",
+              "p": 0.02,
+              "confidence": 0.96,
+              "text": "Worst delinquency in the last 12 months was 30 or more days past due"
+            },
+            {
+              "qid": "C_income_stable",
+              "p": 0.99,
+              "confidence": 0.98,
+              "text": "Income is volatile or has a short history"
+            },
+            {
+              "qid": "C_capacity",
+              "p": 3.99,
+              "confidence": 0.99,
+              "text": "Income leaves little room for the proposed EMI: debt burden at or over the segment limit, or unstable income"
+            }
+          ]
+        },
+        "D": {
+          "outcome": "scored",
+          "score": 0.9975,
+          "band": null,
+          "low_confidence": false,
+          "reasons": [
+            {
+              "qid": "D_doubt_stability",
+              "p": 0.97,
+              "confidence": 0.94,
+              "text": "Main doubt is stability: income is volatile or the job or business history is short"
+            }
+          ]
+        }
+      },
+      "reason_codes": [
+        "COMPOSITE_PASS"
+      ],
+      "reasons": [
+        {
+          "qid": "C_foir_within_limit",
+          "p": 0.98,
+          "confidence": 0.96,
+          "text": "Debt burden is above the segment limit"
+        },
+        {
+          "qid": "C_recent_delinquency",
+          "p": 0.02,
+          "confidence": 0.96,
+          "text": "Worst delinquency in the last 12 months was 30 or more days past due"
+        },
+        {
+          "qid": "C_income_stable",
+          "p": 0.99,
+          "confidence": 0.98,
+          "text": "Income is volatile or has a short history"
+        },
+        {
+          "qid": "C_capacity",
+          "p": 3.99,
+          "confidence": 0.99,
+          "text": "Income leaves little room for the proposed EMI: debt burden at or over the segment limit, or unstable income"
+        }
+      ],
+      "deficiency_items": [],
+      "composite": 0.99225,
+      "band": "pass",
+      "answers": {
+        "A_address_proof_valid": {
+          "p_or_score": 0.98,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "A_fields_cohere": {
+          "p_or_score": 0.98,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "A_income_proof_current": {
+          "p_or_score": 0.99,
+          "goodness": 0.99,
+          "confidence": 0.98,
+          "low_confidence": false
+        },
+        "A_statements_cover_months": {
+          "p_or_score": 0.99,
+          "goodness": 0.99,
+          "confidence": 0.98,
+          "low_confidence": false
+        },
+        "B_identity_coheres": {
+          "p_or_score": 0.98,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "B_salary_matches_employer": {
+          "p_or_score": 0.97,
+          "goodness": 0.97,
+          "confidence": 0.94,
+          "low_confidence": false
+        },
+        "B_synthetic_identity_signals": {
+          "p_or_score": 0.06,
+          "goodness": 0.94,
+          "confidence": 0.88,
+          "low_confidence": false
+        },
+        "C_capacity": {
+          "p_or_score": 3.99,
+          "goodness": 0.9975,
+          "confidence": 0.99,
+          "low_confidence": false
+        },
+        "C_foir_within_limit": {
+          "p_or_score": 0.98,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "C_income_stable": {
+          "p_or_score": 0.99,
+          "goodness": 0.99,
+          "confidence": 0.98,
+          "low_confidence": false
+        },
+        "C_recent_delinquency": {
+          "p_or_score": 0.02,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "C_willingness": {
+          "p_or_score": 4.0,
+          "goodness": 1.0,
+          "confidence": 1.0,
+          "low_confidence": false
+        },
+        "D_closeness": {
+          "p_or_score": 3.99,
+          "goodness": 0.9975,
+          "confidence": 0.99,
+          "low_confidence": false
+        },
+        "D_doubt_debt_burden": {
+          "p_or_score": 0.03,
+          "goodness": 0.97,
+          "confidence": 0.94,
+          "low_confidence": false
+        },
+        "D_doubt_income_documentation": {
+          "p_or_score": 0.03,
+          "goodness": 0.97,
+          "confidence": 0.94,
+          "low_confidence": false
+        },
+        "D_doubt_repayment_history": {
+          "p_or_score": 0.02,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "D_doubt_stability": {
+          "p_or_score": 0.97,
+          "goodness": 0.030000000000000027,
+          "confidence": 0.94,
+          "low_confidence": false
+        },
+        "D_doubt_thin_file": {
+          "p_or_score": 0.02,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        }
+      },
+      "advisory_only": true,
+      "disclaimer": "Advisory only. A named human reviewer makes every decision; model output never approves or sanctions a loan.",
+      "model": {
+        "backend": "real",
+        "version": "jev-1.13.0",
+        "input_tokens": 11041,
+        "latency_ms": 764.0997569997126,
+        "failure": null
+      },
+      "probabilities": [
+        {
+          "qid": "A_address_proof_valid",
+          "type": "noul",
+          "probability": 0.98,
+          "confidence": 0.96
+        },
+        {
+          "qid": "A_fields_cohere",
+          "type": "noul",
+          "probability": 0.98,
+          "confidence": 0.96
+        },
+        {
+          "qid": "A_income_proof_current",
+          "type": "noul",
+          "probability": 0.99,
+          "confidence": 0.98
+        },
+        {
+          "qid": "A_statements_cover_months",
+          "type": "noul",
+          "probability": 0.99,
+          "confidence": 0.98
+        },
+        {
+          "qid": "B_identity_coheres",
+          "type": "noul",
+          "probability": 0.98,
+          "confidence": 0.96
+        },
+        {
+          "qid": "B_salary_matches_employer",
+          "type": "noul",
+          "probability": 0.97,
+          "confidence": 0.94
+        },
+        {
+          "qid": "B_synthetic_identity_signals",
+          "type": "noul",
+          "probability": 0.06,
+          "confidence": 0.88
+        },
+        {
+          "qid": "C_capacity",
+          "type": "score",
+          "probability": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 0.99
+        },
+        {
+          "qid": "C_foir_within_limit",
+          "type": "noul",
+          "probability": 0.98,
+          "confidence": 0.96
+        },
+        {
+          "qid": "C_income_stable",
+          "type": "noul",
+          "probability": 0.99,
+          "confidence": 0.98
+        },
+        {
+          "qid": "C_recent_delinquency",
+          "type": "noul",
+          "probability": 0.02,
+          "confidence": 0.96
+        },
+        {
+          "qid": "C_willingness",
+          "type": "score",
+          "probability": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        {
+          "qid": "D_closeness",
+          "type": "score",
+          "probability": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 0.99
+        },
+        {
+          "qid": "D_doubt_debt_burden",
+          "type": "noul",
+          "probability": 0.03,
+          "confidence": 0.94
+        },
+        {
+          "qid": "D_doubt_income_documentation",
+          "type": "noul",
+          "probability": 0.03,
+          "confidence": 0.94
+        },
+        {
+          "qid": "D_doubt_repayment_history",
+          "type": "noul",
+          "probability": 0.02,
+          "confidence": 0.96
+        },
+        {
+          "qid": "D_doubt_stability",
+          "type": "noul",
+          "probability": 0.97,
+          "confidence": 0.94
+        },
+        {
+          "qid": "D_doubt_thin_file",
+          "type": "noul",
+          "probability": 0.02,
+          "confidence": 0.96
+        }
+      ],
+      "review_url": null,
+      "cached": false
+    },
+    "audit": [
+      {
+        "seq": 5,
+        "event_type": "SYSTEM",
+        "file_id": "APP-3E3F6FFBDAD8",
+        "stage": null,
+        "model_version": null,
+        "input_tokens": null,
+        "latency_ms": null,
+        "policy_outcome": null,
+        "state_hash": null
+      },
+      {
+        "seq": 6,
+        "event_type": "MODEL_CALL",
+        "file_id": "APP-3E3F6FFBDAD8",
+        "stage": "appraisal",
+        "model_version": "jev-1.13.0",
+        "input_tokens": 11041,
+        "latency_ms": 764.0997569997126,
+        "policy_outcome": null,
+        "state_hash": "04e45d13728b340a63bf84308a9ce4bd0667a8da1a1746eff21a8e32deb729c6",
+        "answers": {
+          "A_address_proof_valid": {
+            "derived_confidence": 0.96,
+            "noul": 0.98,
+            "type": "noul"
+          },
+          "A_fields_cohere": {
+            "derived_confidence": 0.96,
+            "noul": 0.98,
+            "type": "noul"
+          },
+          "A_income_proof_current": {
+            "derived_confidence": 0.98,
+            "noul": 0.99,
+            "type": "noul"
+          },
+          "A_statements_cover_months": {
+            "derived_confidence": 0.98,
+            "noul": 0.99,
+            "type": "noul"
+          },
+          "B_identity_coheres": {
+            "derived_confidence": 0.96,
+            "noul": 0.98,
+            "type": "noul"
+          },
+          "B_salary_matches_employer": {
+            "derived_confidence": 0.94,
+            "noul": 0.97,
+            "type": "noul"
+          },
+          "B_synthetic_identity_signals": {
+            "derived_confidence": 0.88,
+            "noul": 0.06,
+            "type": "noul"
+          },
+          "C_capacity": {
+            "confidence": 0.99,
+            "legend": {
+              "0": {
+                "examples": [
+                  "foir_headroom, band <-10, volatility low: final level 0",
+                  "foir_headroom, band <-10, volatility moderate: final level 0",
+                  "foir_headroom, band <-10, volatility high: final level 0"
+                ],
+                "level": "over_stretched",
+                "not_for": "A selected table cell other than 0; other dimensions do not change this cell.",
+                "what": "The selected table cell is 0. All volatility deductions are already included."
+              },
+              "1": {
+                "examples": [
+                  "foir_headroom, band -10-0, volatility low: final level 1",
+                  "foir_headroom, band -10-0, volatility moderate: final level 1",
+                  "foir_headroom, band 0-10, volatility high: final level 1"
+                ],
+                "level": "over_limit",
+                "not_for": "A selected table cell other than 1; other dimensions do not change this cell.",
+                "what": "The selected table cell is 1. All volatility deductions are already included."
+              },
+              "2": {
+                "examples": [
+                  "foir_headroom, band 0-10, volatility low: final level 2",
+                  "foir_headroom, band 0-10, volatility moderate: final level 2",
+                  "foir_headroom, band 10-20, volatility high: final level 2"
+                ],
+                "level": "at_limit",
+                "not_for": "A selected table cell other than 2; other dimensions do not change this cell.",
+                "what": "The selected table cell is 2. All volatility deductions are already included."
+              },
+              "3": {
+                "examples": [
+                  "foir_headroom, band 10-20, volatility low: final level 3",
+                  "foir_headroom, band 10-20, volatility moderate: final level 3",
+                  "foir_headroom, band >=20, volatility high: final level 3"
+                ],
+                "level": "comfortable",
+                "not_for": "A selected table cell other than 3; other dimensions do not change this cell.",
+                "what": "The selected table cell is 3. All volatility deductions are already included."
+              },
+              "4": {
+                "examples": [
+                  "foir_headroom, band >=20, volatility low: final level 4",
+                  "foir_headroom, band >=20, volatility moderate: final level 4",
+                  "dscr, band >2, volatility low: final level 4"
+                ],
+                "level": "strong",
+                "not_for": "A selected table cell other than 4; other dimensions do not change this cell.",
+                "what": "The selected table cell is 4. All volatility deductions are already included."
+              }
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 1.0
+            },
+            "score": 3.99,
+            "type": "score"
+          },
+          "C_foir_within_limit": {
+            "derived_confidence": 0.96,
+            "noul": 0.98,
+            "type": "noul"
+          },
+          "C_income_stable": {
+            "derived_confidence": 0.98,
+            "noul": 0.99,
+            "type": "noul"
+          },
+          "C_recent_delinquency": {
+            "derived_confidence": 0.96,
+            "noul": 0.02,
+            "type": "noul"
+          },
+          "C_willingness": {
+            "confidence": 1.0,
+            "legend": {
+              "0": {
+                "examples": [
+                  "writeoffs_or_settlements 1 with max_dpd_12m_band 0",
+                  "max_dpd_12m_band 90+ with writeoffs_or_settlements 0",
+                  "writeoffs_or_settlements 2 with max_dpd_12m_band 30-59"
+                ],
+                "level": "severe",
+                "not_for": "A max_dpd_12m_band of 60-89 with no write-off or settlement.",
+                "what": "`bureau.writeoffs_or_settlements` is 1 or more, or `bureau.max_dpd_12m_band` is 90+."
+              },
+              "1": {
+                "examples": [
+                  "max_dpd_12m_band 60-89 with writeoffs_or_settlements 0 and emi_bounces_6m 0",
+                  "max_dpd_12m_band 60-89 with emi_bounces_6m 3"
+                ],
+                "level": "serious",
+                "not_for": "A 90+ band or any write-off (severe), and a 30-59 band (weak).",
+                "what": "`bureau.max_dpd_12m_band` is 60-89 and `bureau.writeoffs_or_settlements` is 0."
+              },
+              "2": {
+                "examples": [
+                  "max_dpd_12m_band 30-59",
+                  "max_dpd_12m_band 0 with emi_bounces_6m 2",
+                  "max_dpd_12m_band 1-29 with emi_bounces_6m 3"
+                ],
+                "level": "weak",
+                "not_for": "A band of 60-89 or 90+, and any write-off.",
+                "what": "`bureau.max_dpd_12m_band` is 30-59, or `bank.emi_bounces_6m` is 2 or more, with `bureau.writeoffs_or_settlements` 0 and a band below 60-89."
+              },
+              "3": {
+                "examples": [
+                  "max_dpd_12m_band 1-29 with emi_bounces_6m 0",
+                  "max_dpd_12m_band 0 with emi_bounces_6m 1"
+                ],
+                "level": "minor_slip",
+                "not_for": "A band of 30-59 or worse, 2 or more bounces, and any write-off.",
+                "what": "`bureau.max_dpd_12m_band` is 1-29, or `bank.emi_bounces_6m` is exactly 1; `bureau.writeoffs_or_settlements` is 0 and `bank.emi_bounces_6m` is at most 1."
+              },
+              "4": {
+                "examples": [
+                  "max_dpd_12m_band 0, emi_bounces_6m 0, writeoffs_or_settlements 0",
+                  "bureau score_band NTC with max_dpd_12m_band 0, emi_bounces_6m 0, writeoffs_or_settlements 0"
+                ],
+                "level": "spotless",
+                "not_for": "Any days past due, any bounce, and any write-off. A thin bureau file with these values is still spotless.",
+                "what": "`bureau.max_dpd_12m_band` is 0, `bank.emi_bounces_6m` is 0 and `bureau.writeoffs_or_settlements` is 0."
+              }
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 1.0
+            },
+            "score": 4.0,
+            "type": "score"
+          },
+          "D_closeness": {
+            "confidence": 0.99,
+            "legend": {
+              "0": {
+                "examples": [
+                  "Smallest signed margin is -2: this level.",
+                  "Smallest signed margin is -1.1: this level."
+                ],
+                "level": "clearly_not_sanctionable",
+                "not_for": "A minimum margin outside this interval.",
+                "what": "minimum margin < -1"
+              },
+              "1": {
+                "examples": [
+                  "Smallest signed margin is -1: this level.",
+                  "Smallest signed margin is -0.4: this level."
+                ],
+                "level": "probably_not_sanctionable",
+                "not_for": "A minimum margin outside this interval.",
+                "what": "-1 <= minimum margin < -0.3"
+              },
+              "2": {
+                "examples": [
+                  "Smallest signed margin is -0.3: this level.",
+                  "Smallest signed margin is 0: this level."
+                ],
+                "level": "on_the_boundary",
+                "not_for": "A minimum margin outside this interval.",
+                "what": "-0.3 <= minimum margin < 0.3"
+              },
+              "3": {
+                "examples": [
+                  "Smallest signed margin is 0.3: this level.",
+                  "Smallest signed margin is 0.9: this level."
+                ],
+                "level": "probably_sanctionable",
+                "not_for": "A minimum margin outside this interval.",
+                "what": "0.3 <= minimum margin < 1"
+              },
+              "4": {
+                "examples": [
+                  "Smallest signed margin is 1: this level.",
+                  "Smallest signed margin is 2: this level."
+                ],
+                "level": "clearly_sanctionable",
+                "not_for": "A minimum margin outside this interval.",
+                "what": "minimum margin >= 1"
+              }
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 1.0
+            },
+            "score": 3.99,
+            "type": "score"
+          },
+          "D_doubt_debt_burden": {
+            "derived_confidence": 0.94,
+            "noul": 0.03,
+            "type": "noul"
+          },
+          "D_doubt_income_documentation": {
+            "derived_confidence": 0.94,
+            "noul": 0.03,
+            "type": "noul"
+          },
+          "D_doubt_repayment_history": {
+            "derived_confidence": 0.96,
+            "noul": 0.02,
+            "type": "noul"
+          },
+          "D_doubt_stability": {
+            "derived_confidence": 0.94,
+            "noul": 0.97,
+            "type": "noul"
+          },
+          "D_doubt_thin_file": {
+            "derived_confidence": 0.96,
+            "noul": 0.02,
+            "type": "noul"
+          }
+        }
+      },
+      {
+        "seq": 7,
+        "event_type": "POLICY_OUTCOME",
+        "file_id": "APP-3E3F6FFBDAD8",
+        "stage": "appraisal",
+        "model_version": "jev-1.13.0",
+        "input_tokens": 11041,
+        "latency_ms": 764.0997569997126,
+        "policy_outcome": "PROCEED_TO_SANCTIONING_AUTHORITY",
+        "state_hash": null
+      },
+      {
+        "seq": 8,
+        "event_type": "PRICING",
+        "file_id": "APP-3E3F6FFBDAD8",
+        "stage": "appraisal",
+        "model_version": null,
+        "input_tokens": null,
+        "latency_ms": null,
+        "policy_outcome": "PROCEED_TO_SANCTIONING_AUTHORITY",
+        "state_hash": null
+      }
+    ]
+  },
+  {
+    "file_id": "APP-790F8CCCF70D",
+    "url": "http://localhost:8000/applications/APP-790F8CCCF70D",
+    "inputs": {
+      "active_loans": 1,
+      "address_proof_age_months": 0,
+      "address_shared_with_other_apps": 0,
+      "age_years": 35,
+      "annual_rate_pct": 12.0,
+      "avg_monthly_credits_inr": 75000,
+      "bank_months_covered": 12,
+      "bank_most_recent_month_age": 0,
+      "bureau_history_months": 48,
+      "bureau_history_vs_age_consistent": true,
+      "bureau_score": 550,
+      "declared_monthly_income_inr": 75000,
+      "email_domain_type": "free",
+      "emi_bounces_6m": 0,
+      "employment_type": "salaried",
+      "enquiries_6m": 1,
+      "existing_emi_inr": 5000,
+      "gst": null,
+      "income_history_months": 24,
+      "income_proof_age_months": 0,
+      "income_volatility_cv": 0.1,
+      "loan_amount_inr": 500000,
+      "max_dpd_12m": 0,
+      "pan_aadhaar_linked": true,
+      "phone_vintage_months": 48,
+      "property": null,
+      "segment": "salaried_personal",
+      "tenure_months": 36,
+      "verified_monthly_income_inr": 75000,
+      "writeoffs_or_settlements": 0,
+      "years_in_job_or_business": 5.0
+    },
+    "expected_outcome": "DECLINE_RECOMMENDED",
+    "outcome_passed": true,
+    "saved_result": {
+      "file_id": "APP-790F8CCCF70D",
+      "segment": "salaried_personal",
+      "stage": "appraisal",
+      "outcome": "DECLINE_RECOMMENDED",
+      "queue": "decline_confirmation",
+      "closeness": null,
+      "top_reason": null,
+      "modules": {
+        "A": {
+          "outcome": "pass",
+          "score": 0.98,
+          "band": null,
+          "low_confidence": false,
+          "reasons": []
+        },
+        "B": {
+          "outcome": "clear",
+          "score": 0.94,
+          "band": null,
+          "low_confidence": false,
+          "reasons": []
+        },
+        "C": {
+          "outcome": "fail",
+          "score": 0.99225,
+          "band": "fail",
+          "low_confidence": false,
+          "reasons": [
+            {
+              "qid": "ELIGIBILITY_bureau_score_band",
+              "p": 0.0,
+              "confidence": 1.0,
+              "text": "Bureau eligibility: observed '<600'; allowed 650-699, 700-749, 750-799, 800+."
+            }
+          ]
+        },
+        "D": {
+          "outcome": "scored",
+          "score": 0.0025,
+          "band": null,
+          "low_confidence": false,
+          "reasons": [
+            {
+              "qid": "D_doubt_repayment_history",
+              "p": 0.97,
+              "confidence": 0.94,
+              "text": "Main doubt is repayment history: delinquency, write-off, low bureau score or bounced EMIs"
+            }
+          ]
+        }
+      },
+      "reason_codes": [
+        "COMPOSITE_FAIL"
+      ],
+      "reasons": [
+        {
+          "qid": "ELIGIBILITY_bureau_score_band",
+          "p": 0.0,
+          "confidence": 1.0,
+          "text": "Bureau eligibility: observed '<600'; allowed 650-699, 700-749, 750-799, 800+."
+        }
+      ],
+      "deficiency_items": [],
+      "composite": 0.99225,
+      "band": "fail",
+      "answers": {
+        "A_address_proof_valid": {
+          "p_or_score": 0.98,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "A_fields_cohere": {
+          "p_or_score": 0.98,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "A_income_proof_current": {
+          "p_or_score": 0.99,
+          "goodness": 0.99,
+          "confidence": 0.98,
+          "low_confidence": false
+        },
+        "A_statements_cover_months": {
+          "p_or_score": 0.99,
+          "goodness": 0.99,
+          "confidence": 0.98,
+          "low_confidence": false
+        },
+        "B_identity_coheres": {
+          "p_or_score": 0.98,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "B_salary_matches_employer": {
+          "p_or_score": 0.96,
+          "goodness": 0.96,
+          "confidence": 0.92,
+          "low_confidence": false
+        },
+        "B_synthetic_identity_signals": {
+          "p_or_score": 0.06,
+          "goodness": 0.94,
+          "confidence": 0.88,
+          "low_confidence": false
+        },
+        "C_capacity": {
+          "p_or_score": 3.99,
+          "goodness": 0.9975,
+          "confidence": 0.99,
+          "low_confidence": false
+        },
+        "C_foir_within_limit": {
+          "p_or_score": 0.98,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "C_income_stable": {
+          "p_or_score": 0.99,
+          "goodness": 0.99,
+          "confidence": 0.98,
+          "low_confidence": false
+        },
+        "C_recent_delinquency": {
+          "p_or_score": 0.02,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "C_willingness": {
+          "p_or_score": 4.0,
+          "goodness": 1.0,
+          "confidence": 1.0,
+          "low_confidence": false
+        },
+        "D_closeness": {
+          "p_or_score": 0.01,
+          "goodness": 0.0025,
+          "confidence": 0.99,
+          "low_confidence": false
+        },
+        "D_doubt_debt_burden": {
+          "p_or_score": 0.02,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "D_doubt_income_documentation": {
+          "p_or_score": 0.02,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "D_doubt_repayment_history": {
+          "p_or_score": 0.97,
+          "goodness": 0.030000000000000027,
+          "confidence": 0.94,
+          "low_confidence": false
+        },
+        "D_doubt_stability": {
+          "p_or_score": 0.02,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        },
+        "D_doubt_thin_file": {
+          "p_or_score": 0.02,
+          "goodness": 0.98,
+          "confidence": 0.96,
+          "low_confidence": false
+        }
+      },
+      "advisory_only": true,
+      "disclaimer": "Advisory only. A named human reviewer makes every decision; model output never approves or sanctions a loan.",
+      "model": {
+        "backend": "real",
+        "version": "jev-1.13.0",
+        "input_tokens": 11077,
+        "latency_ms": 863.7711510000372,
+        "failure": null
+      },
+      "probabilities": [
+        {
+          "qid": "A_address_proof_valid",
+          "type": "noul",
+          "probability": 0.98,
+          "confidence": 0.96
+        },
+        {
+          "qid": "A_fields_cohere",
+          "type": "noul",
+          "probability": 0.98,
+          "confidence": 0.96
+        },
+        {
+          "qid": "A_income_proof_current",
+          "type": "noul",
+          "probability": 0.99,
+          "confidence": 0.98
+        },
+        {
+          "qid": "A_statements_cover_months",
+          "type": "noul",
+          "probability": 0.99,
+          "confidence": 0.98
+        },
+        {
+          "qid": "B_identity_coheres",
+          "type": "noul",
+          "probability": 0.98,
+          "confidence": 0.96
+        },
+        {
+          "qid": "B_salary_matches_employer",
+          "type": "noul",
+          "probability": 0.96,
+          "confidence": 0.9199999999999999
+        },
+        {
+          "qid": "B_synthetic_identity_signals",
+          "type": "noul",
+          "probability": 0.06,
+          "confidence": 0.88
+        },
+        {
+          "qid": "C_capacity",
+          "type": "score",
+          "probability": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 0.99
+        },
+        {
+          "qid": "C_foir_within_limit",
+          "type": "noul",
+          "probability": 0.98,
+          "confidence": 0.96
+        },
+        {
+          "qid": "C_income_stable",
+          "type": "noul",
+          "probability": 0.99,
+          "confidence": 0.98
+        },
+        {
+          "qid": "C_recent_delinquency",
+          "type": "noul",
+          "probability": 0.02,
+          "confidence": 0.96
+        },
+        {
+          "qid": "C_willingness",
+          "type": "score",
+          "probability": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 1.0
+          },
+          "confidence": 1.0
+        },
+        {
+          "qid": "D_closeness",
+          "type": "score",
+          "probability": {
+            "0": 1.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0
+          },
+          "confidence": 0.99
+        },
+        {
+          "qid": "D_doubt_debt_burden",
+          "type": "noul",
+          "probability": 0.02,
+          "confidence": 0.96
+        },
+        {
+          "qid": "D_doubt_income_documentation",
+          "type": "noul",
+          "probability": 0.02,
+          "confidence": 0.96
+        },
+        {
+          "qid": "D_doubt_repayment_history",
+          "type": "noul",
+          "probability": 0.97,
+          "confidence": 0.94
+        },
+        {
+          "qid": "D_doubt_stability",
+          "type": "noul",
+          "probability": 0.02,
+          "confidence": 0.96
+        },
+        {
+          "qid": "D_doubt_thin_file",
+          "type": "noul",
+          "probability": 0.02,
+          "confidence": 0.96
+        }
+      ],
+      "review_url": "/review/2",
+      "cached": false
+    },
+    "audit": [
+      {
+        "seq": 9,
+        "event_type": "SYSTEM",
+        "file_id": "APP-790F8CCCF70D",
+        "stage": null,
+        "model_version": null,
+        "input_tokens": null,
+        "latency_ms": null,
+        "policy_outcome": null,
+        "state_hash": null
+      },
+      {
+        "seq": 10,
+        "event_type": "MODEL_CALL",
+        "file_id": "APP-790F8CCCF70D",
+        "stage": "appraisal",
+        "model_version": "jev-1.13.0",
+        "input_tokens": 11077,
+        "latency_ms": 863.7711510000372,
+        "policy_outcome": null,
+        "state_hash": "97695e1e9548bf055cab94f69fee94323c661311e22d8c2d6d4fc294ac8d2ff7",
+        "answers": {
+          "A_address_proof_valid": {
+            "derived_confidence": 0.96,
+            "noul": 0.98,
+            "type": "noul"
+          },
+          "A_fields_cohere": {
+            "derived_confidence": 0.96,
+            "noul": 0.98,
+            "type": "noul"
+          },
+          "A_income_proof_current": {
+            "derived_confidence": 0.98,
+            "noul": 0.99,
+            "type": "noul"
+          },
+          "A_statements_cover_months": {
+            "derived_confidence": 0.98,
+            "noul": 0.99,
+            "type": "noul"
+          },
+          "B_identity_coheres": {
+            "derived_confidence": 0.96,
+            "noul": 0.98,
+            "type": "noul"
+          },
+          "B_salary_matches_employer": {
+            "derived_confidence": 0.9199999999999999,
+            "noul": 0.96,
+            "type": "noul"
+          },
+          "B_synthetic_identity_signals": {
+            "derived_confidence": 0.88,
+            "noul": 0.06,
+            "type": "noul"
+          },
+          "C_capacity": {
+            "confidence": 0.99,
+            "legend": {
+              "0": {
+                "examples": [
+                  "foir_headroom, band <-10, volatility low: final level 0",
+                  "foir_headroom, band <-10, volatility moderate: final level 0",
+                  "foir_headroom, band <-10, volatility high: final level 0"
+                ],
+                "level": "over_stretched",
+                "not_for": "A selected table cell other than 0; other dimensions do not change this cell.",
+                "what": "The selected table cell is 0. All volatility deductions are already included."
+              },
+              "1": {
+                "examples": [
+                  "foir_headroom, band -10-0, volatility low: final level 1",
+                  "foir_headroom, band -10-0, volatility moderate: final level 1",
+                  "foir_headroom, band 0-10, volatility high: final level 1"
+                ],
+                "level": "over_limit",
+                "not_for": "A selected table cell other than 1; other dimensions do not change this cell.",
+                "what": "The selected table cell is 1. All volatility deductions are already included."
+              },
+              "2": {
+                "examples": [
+                  "foir_headroom, band 0-10, volatility low: final level 2",
+                  "foir_headroom, band 0-10, volatility moderate: final level 2",
+                  "foir_headroom, band 10-20, volatility high: final level 2"
+                ],
+                "level": "at_limit",
+                "not_for": "A selected table cell other than 2; other dimensions do not change this cell.",
+                "what": "The selected table cell is 2. All volatility deductions are already included."
+              },
+              "3": {
+                "examples": [
+                  "foir_headroom, band 10-20, volatility low: final level 3",
+                  "foir_headroom, band 10-20, volatility moderate: final level 3",
+                  "foir_headroom, band >=20, volatility high: final level 3"
+                ],
+                "level": "comfortable",
+                "not_for": "A selected table cell other than 3; other dimensions do not change this cell.",
+                "what": "The selected table cell is 3. All volatility deductions are already included."
+              },
+              "4": {
+                "examples": [
+                  "foir_headroom, band >=20, volatility low: final level 4",
+                  "foir_headroom, band >=20, volatility moderate: final level 4",
+                  "dscr, band >2, volatility low: final level 4"
+                ],
+                "level": "strong",
+                "not_for": "A selected table cell other than 4; other dimensions do not change this cell.",
+                "what": "The selected table cell is 4. All volatility deductions are already included."
+              }
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 1.0
+            },
+            "score": 3.99,
+            "type": "score"
+          },
+          "C_foir_within_limit": {
+            "derived_confidence": 0.96,
+            "noul": 0.98,
+            "type": "noul"
+          },
+          "C_income_stable": {
+            "derived_confidence": 0.98,
+            "noul": 0.99,
+            "type": "noul"
+          },
+          "C_recent_delinquency": {
+            "derived_confidence": 0.96,
+            "noul": 0.02,
+            "type": "noul"
+          },
+          "C_willingness": {
+            "confidence": 1.0,
+            "legend": {
+              "0": {
+                "examples": [
+                  "writeoffs_or_settlements 1 with max_dpd_12m_band 0",
+                  "max_dpd_12m_band 90+ with writeoffs_or_settlements 0",
+                  "writeoffs_or_settlements 2 with max_dpd_12m_band 30-59"
+                ],
+                "level": "severe",
+                "not_for": "A max_dpd_12m_band of 60-89 with no write-off or settlement.",
+                "what": "`bureau.writeoffs_or_settlements` is 1 or more, or `bureau.max_dpd_12m_band` is 90+."
+              },
+              "1": {
+                "examples": [
+                  "max_dpd_12m_band 60-89 with writeoffs_or_settlements 0 and emi_bounces_6m 0",
+                  "max_dpd_12m_band 60-89 with emi_bounces_6m 3"
+                ],
+                "level": "serious",
+                "not_for": "A 90+ band or any write-off (severe), and a 30-59 band (weak).",
+                "what": "`bureau.max_dpd_12m_band` is 60-89 and `bureau.writeoffs_or_settlements` is 0."
+              },
+              "2": {
+                "examples": [
+                  "max_dpd_12m_band 30-59",
+                  "max_dpd_12m_band 0 with emi_bounces_6m 2",
+                  "max_dpd_12m_band 1-29 with emi_bounces_6m 3"
+                ],
+                "level": "weak",
+                "not_for": "A band of 60-89 or 90+, and any write-off.",
+                "what": "`bureau.max_dpd_12m_band` is 30-59, or `bank.emi_bounces_6m` is 2 or more, with `bureau.writeoffs_or_settlements` 0 and a band below 60-89."
+              },
+              "3": {
+                "examples": [
+                  "max_dpd_12m_band 1-29 with emi_bounces_6m 0",
+                  "max_dpd_12m_band 0 with emi_bounces_6m 1"
+                ],
+                "level": "minor_slip",
+                "not_for": "A band of 30-59 or worse, 2 or more bounces, and any write-off.",
+                "what": "`bureau.max_dpd_12m_band` is 1-29, or `bank.emi_bounces_6m` is exactly 1; `bureau.writeoffs_or_settlements` is 0 and `bank.emi_bounces_6m` is at most 1."
+              },
+              "4": {
+                "examples": [
+                  "max_dpd_12m_band 0, emi_bounces_6m 0, writeoffs_or_settlements 0",
+                  "bureau score_band NTC with max_dpd_12m_band 0, emi_bounces_6m 0, writeoffs_or_settlements 0"
+                ],
+                "level": "spotless",
+                "not_for": "Any days past due, any bounce, and any write-off. A thin bureau file with these values is still spotless.",
+                "what": "`bureau.max_dpd_12m_band` is 0, `bank.emi_bounces_6m` is 0 and `bureau.writeoffs_or_settlements` is 0."
+              }
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 1.0
+            },
+            "score": 4.0,
+            "type": "score"
+          },
+          "D_closeness": {
+            "confidence": 0.99,
+            "legend": {
+              "0": {
+                "examples": [
+                  "Smallest signed margin is -2: this level.",
+                  "Smallest signed margin is -1.1: this level."
+                ],
+                "level": "clearly_not_sanctionable",
+                "not_for": "A minimum margin outside this interval.",
+                "what": "minimum margin < -1"
+              },
+              "1": {
+                "examples": [
+                  "Smallest signed margin is -1: this level.",
+                  "Smallest signed margin is -0.4: this level."
+                ],
+                "level": "probably_not_sanctionable",
+                "not_for": "A minimum margin outside this interval.",
+                "what": "-1 <= minimum margin < -0.3"
+              },
+              "2": {
+                "examples": [
+                  "Smallest signed margin is -0.3: this level.",
+                  "Smallest signed margin is 0: this level."
+                ],
+                "level": "on_the_boundary",
+                "not_for": "A minimum margin outside this interval.",
+                "what": "-0.3 <= minimum margin < 0.3"
+              },
+              "3": {
+                "examples": [
+                  "Smallest signed margin is 0.3: this level.",
+                  "Smallest signed margin is 0.9: this level."
+                ],
+                "level": "probably_sanctionable",
+                "not_for": "A minimum margin outside this interval.",
+                "what": "0.3 <= minimum margin < 1"
+              },
+              "4": {
+                "examples": [
+                  "Smallest signed margin is 1: this level.",
+                  "Smallest signed margin is 2: this level."
+                ],
+                "level": "clearly_sanctionable",
+                "not_for": "A minimum margin outside this interval.",
+                "what": "minimum margin >= 1"
+              }
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 0.0
+            },
+            "score": 0.01,
+            "type": "score"
+          },
+          "D_doubt_debt_burden": {
+            "derived_confidence": 0.96,
+            "noul": 0.02,
+            "type": "noul"
+          },
+          "D_doubt_income_documentation": {
+            "derived_confidence": 0.96,
+            "noul": 0.02,
+            "type": "noul"
+          },
+          "D_doubt_repayment_history": {
+            "derived_confidence": 0.94,
+            "noul": 0.97,
+            "type": "noul"
+          },
+          "D_doubt_stability": {
+            "derived_confidence": 0.96,
+            "noul": 0.02,
+            "type": "noul"
+          },
+          "D_doubt_thin_file": {
+            "derived_confidence": 0.96,
+            "noul": 0.02,
+            "type": "noul"
+          }
+        }
+      },
+      {
+        "seq": 11,
+        "event_type": "POLICY_OUTCOME",
+        "file_id": "APP-790F8CCCF70D",
+        "stage": "appraisal",
+        "model_version": "jev-1.13.0",
+        "input_tokens": 11077,
+        "latency_ms": 863.7711510000372,
+        "policy_outcome": "DECLINE_RECOMMENDED",
+        "state_hash": null
+      },
+      {
+        "seq": 12,
+        "event_type": "QUEUED",
+        "file_id": "APP-790F8CCCF70D",
+        "stage": "appraisal",
+        "model_version": null,
+        "input_tokens": null,
+        "latency_ms": null,
+        "policy_outcome": "DECLINE_RECOMMENDED",
+        "state_hash": null
+      }
+    ]
+  }
+]

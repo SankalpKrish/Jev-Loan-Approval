@@ -11,14 +11,15 @@ Appraisal precedence (decision D5), first match wins:
   3. a confident readiness fail (module A)                  -> DEFICIENCY_NOTICE naming the items
   4. a routing question (A, B or C) below its minimum
      confidence, or asked but not answered                  -> HUMAN_REVIEW, LOW_CONFIDENCE
-  5. the C composite: pass -> PROCEED_TO_SANCTIONING_AUTHORITY, borderline -> HUMAN_REVIEW (credit_review,
+    5. the C policy band (including v2 eligibility guards): pass -> PROCEED_TO_SANCTIONING_AUTHORITY, borderline -> HUMAN_REVIEW (credit_review,
      ordered by closeness), fail -> DECLINE_RECOMMENDED (a human confirms it)
 Uncertainty therefore blocks both auto-actions, PROCEED and DECLINE_RECOMMENDED.
 """
 
 import math
+import re
 from collections.abc import Collection, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Any, Protocol
 
 from jevloan.data.schema import load_disclosures, load_grid
@@ -78,8 +79,8 @@ class ModuleResult:
     """One module's verdict. `outcome` is lower-case for A-E ("pass"/"fail"/"signal"/"clear"/"uncertain"/
     "borderline"/"not_run"/"scored"), and the tier name for F ("T0".."T3"). `flags` are the qids that tripped
     the module's rule and `reasons` explain them. `score`: A/B/E lowest goodness, C the composite, D the
-    closeness, F the warning count. `band` is set for C only, and is the band the answers alone imply even
-    when a higher-precedence branch decided the file."""
+    closeness, F the warning count. `band` is set for C only; v2 eligibility guards can override its raw
+    composite while a higher-precedence branch can still decide the file."""
 
     module: str
     outcome: str
@@ -105,7 +106,7 @@ class StageDecision:
     reasons: list[Reason] = field(default_factory=list)  # what drove the outcome (items, signals, failing checks)
     deficiency_items: list[str] = field(default_factory=list)  # readiness fail: human names of the missing items
     composite: float | None = None  # C composite whenever computable, even if another branch decided the file
-    band: str | None = None  # the band that composite implies: "pass" | "borderline" | "fail"
+    band: str | None = None  # final policy band, including v2 eligibility guards; composite preserves the raw score
     derived: dict[str, dict[str, Any]] = field(default_factory=dict)  # qid -> p_or_score, goodness, confidence, low_confidence
 
     @property
@@ -161,6 +162,16 @@ class PolicyEngine:
         self.grid = grid if grid is not None else load_grid()  # carried for audit; judging the memo against it is module E's job
         raw = disclosures if disclosures is not None else load_disclosures()
         self._disclosure_ids = frozenset(d["id"] if isinstance(d, Mapping) else d for d in raw)
+        self._disclosure_headings = {d["id"]: d["heading"] for d in raw if isinstance(d, Mapping) and "heading" in d}
+        if policy.modules.E.disclosure_mode == "per_heading" and set(self._disclosure_headings) != self._disclosure_ids:
+            raise ValueError("per_heading disclosure policy requires a heading for every configured disclosure")
+        if policy.modules.E.disclosure_mode == "per_heading":
+            required = {"E_memo_matches_grid", "E_rate_math_correct"} | {
+                _DISCLOSURE_PREFIX + disclosure_id for disclosure_id in self._disclosure_ids
+            }
+            missing = required - self._catalog.keys()
+            if missing:
+                raise ValueError(f"per_heading disclosure policy requires catalogue questions: {sorted(missing)}")
         self._min = policy.min_confidence
         self._validate_catalog()
 
@@ -292,7 +303,7 @@ class PolicyEngine:
 
         derived = {qid: r.derived() for qid, r in reads.items()}
         if stage == "appraisal":
-            return self._appraisal(base, reads, derived, segment)
+            return self._appraisal(base, reads, derived, segment, state)
         if stage == "sanction_docs":
             return self._sanction_docs(base, reads, derived, state)
         return self._monitoring(base, reads, derived)
@@ -310,12 +321,25 @@ class PolicyEngine:
 
     # ------------------------------------------------------------------ appraisal (modules A, B, C, D)
 
-    def _appraisal(self, base: dict, reads: dict[str, _Read], derived: dict, segment: str) -> StageDecision:
+    def _appraisal(self, base: dict, reads: dict[str, _Read], derived: dict, segment: str, state: Mapping) -> StageDecision:
         by_module = {m: [r for r in reads.values() if r.question.module == m] for m in "ABCD"}
         weights = self._policy.modules.C.segments[segment].weights
         a = self._module_a(by_module["A"], weights)
         b = self._module_b(by_module["B"], weights)
         c = self._module_c(by_module["C"], segment)
+        eligibility_unknown = []
+        if self._policy.modules.C.eligibility is not None:
+            from jevloan.policy.eligibility import check_eligibility
+
+            findings = check_eligibility(state, segment, self._policy.modules.C.eligibility)
+            failed = [Reason(f.qid, 0.0, 1.0, f.text) for f in findings if f.passed is False]
+            eligibility_unknown = [Reason(f.qid, None, 0.0, f.text) for f in findings if f.passed is None]
+            for qid in weights.keys() - reads.keys():
+                eligibility_unknown.append(Reason(qid, None, 0.0, "Required appraisal dimension was not answered."))
+            if failed:
+                c = replace(c, outcome=BAND_FAIL, band=BAND_FAIL, flags=[r.qid for r in failed], reasons=failed)
+            elif eligibility_unknown:
+                c = replace(c, outcome="uncertain", band=None, low_confidence=True)
         d = self._module_d(by_module["D"])
         modules = {"A": a, "B": b, "C": c, "D": d}
         composite, band = c.score, c.band
@@ -332,6 +356,7 @@ class PolicyEngine:
         uncertain = [
             self._reason(r) for r in reads.values() if r.low_confidence and self._is_routing(r, weights)
         ]
+        uncertain += eligibility_unknown
         if uncertain:  # 4: blocks PROCEED and DECLINE_RECOMMENDED alike
             return StageDecision(**common, outcome=Outcome.HUMAN_REVIEW, queue=CREDIT_REVIEW, closeness=None, top_reason=None,
                                  reason_codes=[ReasonCode.LOW_CONFIDENCE.value], reasons=uncertain)
@@ -416,6 +441,20 @@ class PolicyEngine:
     def _sanction_docs(self, base: dict, reads: dict[str, _Read], derived: dict, state: Mapping[str, Any]) -> StageDecision:
         cfg = self._policy.modules.E
         e_reads = list(reads.values())
+        deterministic_missing = []
+        if cfg.disclosure_mode == "per_heading":
+            # Keep the aggregate in derived/audit for diagnostics; detailed checks are authoritative.
+            required = {"E_memo_matches_grid", "E_rate_math_correct"} | {
+                _DISCLOSURE_PREFIX + disclosure_id for disclosure_id in self._disclosure_ids
+            }
+            e_reads = [reads.get(qid) or self._unusable(self._catalog[qid]) for qid in sorted(required)]
+            text = state.get("kfs", {}).get("text") if isinstance(state.get("kfs"), Mapping) else None
+            for disclosure_id, heading in sorted(self._disclosure_headings.items()):
+                # The generated KFS can be one paragraph or one section per line.
+                pattern = rf"(?<!\S)\d+\.\s*{re.escape(heading)}\s*:"
+                if not isinstance(text, str) or re.search(pattern, text, re.MULTILINE | re.IGNORECASE) is None:
+                    deterministic_missing.append(Reason(_DISCLOSURE_PREFIX + disclosure_id, 0.0, 1.0,
+                                                        f"KFS is missing the numbered section heading: {heading}."))
         fails = [r for r in e_reads if r.usable and not r.low_confidence and r.value < cfg.fail_if_p_below]
         uncertain = [r for r in e_reads if r.low_confidence]
 
@@ -432,16 +471,17 @@ class PolicyEngine:
                 f"Stated APR {gap[0]:.2f}% differs from the recomputed APR {gap[1]:.2f}% by {gap[2]:.2f} percentage points "
                 f"(tolerance {cfg.deterministic_apr_tolerance_pp:.2f}).",
             ))
-        if fails:
+        if fails or deterministic_missing:
             codes.append(ReasonCode.E_CHECK_FAILED)
-            reasons += [self._reason(r) for r in fails]
+            reasons += [self._reason(r) for r in fails] + deterministic_missing
         if uncertain:  # uncertainty blocks disbursal; it never clears it
             codes.append(ReasonCode.LOW_CONFIDENCE)
             reasons += [self._reason(r) for r in uncertain]
 
         e = ModuleResult(
-            "E", "fail" if fails else "uncertain" if uncertain else "pass", self._lowest(e_reads), None,
-            [r.qid for r in fails], [self._reason(r) for r in fails], bool(uncertain),
+            "E", "fail" if fails or deterministic_missing else "uncertain" if uncertain else "pass", self._lowest(e_reads), None,
+            sorted({r.qid for r in fails} | {r.qid for r in deterministic_missing}),
+            [self._reason(r) for r in fails] + deterministic_missing, bool(uncertain),
         )
         common = {**base, "modules": {"E": e}, "derived": derived, "closeness": None, "top_reason": None}
         if codes:

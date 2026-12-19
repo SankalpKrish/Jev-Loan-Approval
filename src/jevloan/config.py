@@ -28,6 +28,7 @@ class RuntimeConfig(BaseModel):
     breaker_cooldown_s: float = Field(30.0, ge=0)
     db_path: str = "data/jevloan.db"
     book_path: str = "data/book.jsonl"
+    policy_path: str = "config/policy/policy_v1.yaml"
     usd_per_million_input_tokens: float = Field(0.042, ge=0)
     force_human_review: bool = False
 
@@ -36,6 +37,7 @@ class RuntimeConfig(BaseModel):
 _ENV_OVERRIDES = {
     "JEVLOAN_BACKEND": "backend",
     "JEVLOAN_DB_PATH": "db_path",
+    "JEVLOAN_POLICY_PATH": "policy_path",
     "TYPESAFE_DEFAULT_MODEL": "model",
 }
 

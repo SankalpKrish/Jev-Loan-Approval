@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% macro number(name, label, value='', minimum=0, maximum=100000000, step=1, optional=false) -%}
+<div class="intake-field"><label for="{{ name }}">{{ label }}{% if optional and name != 'bureau_score' %} <span class="muted">(blank = missing)</span>{% endif %}</label><input id="{{ name }}" name="{{ name }}" type="number" value="{{ value }}" min="{{ minimum }}" max="{{ maximum }}" step="{{ step }}" {% if not optional %}required{% endif %}></div>
+{%- endmacro %}
+{% block title %}Create a new application · Auditr{% endblock %}
+{% block content %}
+<a href="/applications" class="text-link">← Applications</a>
+<div class="page-heading"><div><h1>Create a new application</h1><p>Enter a synthetic loan scenario, then request an appraisal of those details.</p></div><span class="badge neutral">Synthetic scenario</span></div>
+<div class="intake-layout">
+<form id="application-form" class="intake-form">
+<section class="queue-panel detail-section"><h2>Loan details</h2><p class="muted">Amounts are in rupees. The proposed EMI is calculated from your amount, rate and tenure.</p><div class="field-grid">
+<div class="intake-field"><label for="segment">Loan segment</label><select id="segment" name="segment" required><option value="salaried_personal">Salaried personal loan</option><option value="self_employed">Self-employed business loan</option><option value="msme_business">MSME term loan</option><option value="secured_home">Secured home loan</option></select></div>
+<div class="intake-field"><label for="employment_type">Employment type</label><select id="employment_type" name="employment_type" required><option value="salaried">Salaried</option><option value="self_employed">Self-employed</option><option value="business_owner">Business owner</option></select></div>
+{{ number('loan_amount_inr', 'Requested amount (₹)', '', 1) }}
+{{ number('tenure_months', 'Tenure (months)', 36, 1, 360) }}
+{{ number('annual_rate_pct', 'Illustrative annual rate (%)', 12, 0.01, 60, 0.01) }}
+{{ number('age_years', 'Applicant age (years)', 35, 18, 80) }}
+{{ number('years_in_job_or_business', 'Years in job or business', 5, 0, 65, 0.1) }}
+</div></section>
+<section class="queue-panel detail-section"><h2>Income and obligations</h2><p class="muted">For MSME, monthly income represents monthly cash accruals.</p><div class="field-grid">
+{{ number('declared_monthly_income_inr', 'Declared monthly income (₹)', '', 1) }}
+{{ number('verified_monthly_income_inr', 'Verified monthly income (₹)', '', 1) }}
+{{ number('existing_emi_inr', 'Existing monthly EMI (₹)', 0) }}
+{{ number('income_history_months', 'Income history (months)', 24, 0, 744) }}
+{{ number('income_volatility_cv', 'Income variation (CV; 0.1 = 10%)', 0.1, 0, 5, 0.01) }}
+{{ number('avg_monthly_credits_inr', 'Average monthly bank credits (₹)', '') }}
+{{ number('bank_months_covered', 'Statement coverage (months)', 6, 0, 120) }}
+{{ number('bank_most_recent_month_age', 'Latest statement age (months)', 0, 0, 120) }}
+{{ number('emi_bounces_6m', 'EMI bounces in last 6 months', 0, 0, 6) }}
+</div></section>
+<section class="queue-panel detail-section"><h2>Bureau and evidence</h2><p class="muted">Blank proof ages mean no proof is present. Evidence summaries are created for this synthetic scenario.</p><div class="field-grid">
+{{ number('bureau_score', 'Bureau score (blank = new to credit)', 750, 300, 900, 1, true) }}
+{{ number('active_loans', 'Active loans', 0, 0, 100) }}
+{{ number('max_dpd_12m', 'Maximum days past due in last year', 0, 0, 365) }}
+{{ number('enquiries_6m', 'Credit enquiries in last 6 months', 0, 0, 100) }}
+{{ number('writeoffs_or_settlements', 'Write-offs or settlements', 0, 0, 100) }}
+{{ number('bureau_history_months', 'Bureau history (months)', 48, 0, 744) }}
+{{ number('income_proof_age_months', 'Income proof age (months)', 0, 0, 120, 1, true) }}
+{{ number('address_proof_age_months', 'Utility address proof age (months)', 0, 0, 120, 1, true) }}
+</div><details class="intake-details"><summary>Identity signals and scenario assumptions</summary><div class="field-grid">
+<div class="intake-field"><label for="pan_aadhaar_linked">PAN / Aadhaar linked</label><select id="pan_aadhaar_linked" name="pan_aadhaar_linked" data-boolean><option value="true">Yes</option><option value="false">No</option></select></div>
+{{ number('phone_vintage_months', 'Phone vintage (months)', 48, 0, 744) }}
+<div class="intake-field"><label for="email_domain_type">Email domain type</label><select id="email_domain_type" name="email_domain_type"><option value="free">Free email</option><option value="corporate">Corporate</option><option value="disposable">Disposable</option></select></div>
+{{ number('address_shared_with_other_apps', 'Other applications sharing address', 0, 0, 100) }}
+<div class="intake-field"><label for="bureau_history_vs_age_consistent">Bureau history consistent with age</label><select id="bureau_history_vs_age_consistent" name="bureau_history_vs_age_consistent" data-boolean><option value="true">Yes</option><option value="false">No</option></select></div>
+</div><p class="muted">Uses fictional identity details, matching identity and employer evidence, city tier 1, zero credit-card utilization, zero cash-deposit share and no minimum-balance breaches. It does not upload or verify real documents.</p></details></section>
+<fieldset id="property-fields" class="queue-panel detail-section" disabled hidden><legend>Home-loan collateral</legend><div class="field-grid">
+{{ number('property.market_value_inr', 'Property market value (₹)', '', 1, 1000000000) }}
+{{ number('property.valuation_2_inr', 'Second valuation (₹)', '', 1, 1000000000) }}
+<div class="intake-field"><label for="title_status">Title status</label><select id="title_status" name="property.title_status"><option value="clear">Clear</option><option value="disputed">Disputed</option><option value="pending_mutation">Pending mutation</option></select></div>
+<div class="intake-field"><label for="legal_opinion">Legal opinion</label><select id="legal_opinion" name="property.legal_opinion"><option value="positive">Positive</option><option value="adverse">Adverse</option><option value="pending">Pending</option></select></div>
+</div></fieldset>
+<div class="gst-toggle" id="gst-toggle" hidden><label><input id="include-gst" type="checkbox"> Include GST evidence for this business loan</label></div>
+<fieldset id="gst-fields" class="queue-panel detail-section" disabled hidden><legend>GST evidence</legend><div class="field-grid">
+{{ number('gst.turnover_12m_inr', 'Annual GST turnover (₹)', '', 1, 10000000000) }}
+{{ number('gst.bank_credits_12m_inr', 'Annual bank credits (₹)', '', 1, 10000000000) }}
+{{ number('gst.filings_on_time_12m', 'On-time GST filings in last year', 12, 0, 12) }}
+{{ number('gst.months_filed', 'Months of GST filings', 12, 0, 12) }}
+</div></fieldset>
+<div id="application-error" class="form-error" role="alert" hidden></div>
+<div class="intake-actions"><a href="/applications" class="button secondary">Cancel</a><button type="submit" class="button primary">Create application {{ icon('arrow',16) }}</button></div>
+</form>
+<aside class="decision-panel intake-help"><h2>Save first, appraise next</h2><p class="muted">Creating an application uses no model credits. Review your saved loan details before requesting an appraisal.</p><p>{% if backend == 'real' %}An appraisal makes one paid Jev API request for modules A–D. Results are saved; reopening the page does not call the model again.{% else %}This workspace uses the offline simulator. An appraisal uses no paid API credits.{% endif %}</p><p class="decision-footnote">{{ disclaimer }}</p></aside>
+</div>
+{% endblock %}

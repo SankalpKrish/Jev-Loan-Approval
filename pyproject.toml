@@ -32,7 +32,7 @@ jevloan = "jevloan.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-jevloan = ["api/templates/*.html"]
+jevloan = ["api/templates/*.html", "api/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

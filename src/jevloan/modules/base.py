@@ -18,7 +18,7 @@ import importlib
 import importlib.util
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal
 
 Polarity = Literal["yes_is_good", "yes_is_bad", "ordinal_high_is_good"]
@@ -115,9 +115,18 @@ def load_all() -> None:
         importlib.import_module(full)
 
 
-def catalog() -> dict[str, QuestionDef]:
+def catalog(*, rubric_version: str = "v1") -> dict[str, QuestionDef]:
     load_all()
-    return dict(REGISTRY)
+    if rubric_version not in {"v1", "v2"}:
+        raise ValueError(f"unknown rubric version: {rubric_version}")
+    definitions = dict(REGISTRY)
+    if rubric_version == "v2":
+        for qid, definition in definitions.items():
+            if qid == "E_disclosures_complete":
+                definitions[qid] = replace(definition, routing_relevant=False)
+            elif qid.startswith("E_disclosure_"):
+                definitions[qid] = replace(definition, routing_relevant=True)
+    return definitions
 
 
 def __getattr__(name: str) -> Any:
@@ -129,14 +138,21 @@ def __getattr__(name: str) -> Any:
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
-def questions_for(stage: str, segment: str, state: dict) -> dict[str, dict]:
+def questions_for(stage: str, segment: str, state: dict, *, rubric_version: str = "v1", apr_tolerance_pp: float = .1) -> dict[str, dict]:
     """qid -> wire dict for every registered question of `stage` that applies to this segment and state.
 
     The order is deterministic (module, then qid), whatever order the packs were imported in."""
+    if rubric_version not in {"v1", "v2"}:
+        raise ValueError(f"unknown rubric version: {rubric_version}")
     load_all()
     chosen = [q for q in REGISTRY.values() if q.stage == stage and q.is_applicable(segment, state)]
     chosen.sort(key=lambda q: (q.module, q.qid))
-    return {q.qid: q.to_wire(state) for q in chosen}
+    wires = {q.qid: q.to_wire(state) for q in chosen}
+    if rubric_version == "v2":
+        from jevloan.modules.v2 import revise_questions
+
+        wires = revise_questions(wires, state, apr_tolerance_pp=apr_tolerance_pp)
+    return wires
 
 
 # --- wire-format builders and validation -------------------------------------------------------------------

@@ -192,6 +192,40 @@ class AuditLog:
         with closing(self._connect()) as conn:
             return [dict(r) for r in conn.execute("SELECT * FROM audit_log WHERE file_id = ? ORDER BY seq", (file_id,))]
 
+    def stats(self) -> dict:
+        """Aggregate counts for the system page: volume, event mix, latency, tokens and named reviewers.
+
+        One snapshot, so a concurrent append cannot make the totals disagree with each other.
+        """
+        with closing(self._connect()) as conn:
+            conn.execute("BEGIN")
+            totals = conn.execute(
+                "SELECT COUNT(*) AS entries, COUNT(DISTINCT file_id) AS files, MIN(created_ts) AS first_ts,"
+                " MAX(created_ts) AS last_ts, COALESCE(SUM(input_tokens), 0) AS tokens FROM audit_log",
+            ).fetchone()
+            by_event = {
+                row["event_type"]: row["n"]
+                for row in conn.execute("SELECT event_type, COUNT(*) AS n FROM audit_log GROUP BY event_type")
+            }
+            latency = conn.execute(
+                "SELECT AVG(latency_ms) AS mean, MAX(latency_ms) AS slowest FROM audit_log"
+                " WHERE event_type = 'MODEL_CALL' AND latency_ms IS NOT NULL",
+            ).fetchone()
+            reviewers = conn.execute(
+                "SELECT COUNT(DISTINCT reviewer_id) AS n FROM audit_log WHERE reviewer_id IS NOT NULL"
+            ).fetchone()["n"]
+        return {
+            "entries": totals["entries"],
+            "files": totals["files"],
+            "first_ts": totals["first_ts"],
+            "last_ts": totals["last_ts"],
+            "input_tokens": totals["tokens"],
+            "by_event": by_event,
+            "mean_latency_ms": latency["mean"],
+            "slowest_latency_ms": latency["slowest"],
+            "reviewers": reviewers,
+        }
+
     def iter_all(self) -> Iterator[dict]:
         """Every entry in seq order."""
         with closing(self._connect()) as conn:

@@ -1,0 +1,4 @@
+{"event": "attempt_reserved", "attempt": 1, "reserved_usd": 0.0042, "time": "2026-10-01T07:10:20.033476+00:00"}
+{"event": "response", "attempt": 1, "status": 200, "input_tokens": 11041, "model": "jev-1.13.0"}
+{"event": "attempt_reserved", "attempt": 2, "reserved_usd": 0.0084, "time": "2026-10-01T07:11:31.409941+00:00"}
+{"event": "response", "attempt": 2, "status": 200, "input_tokens": 11077, "model": "jev-1.13.0"}

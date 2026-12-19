@@ -1,0 +1,55 @@
+{
+  "audit": {
+    "trail_completeness": 1.0,
+    "verify": "PASS",
+    "verify_entries": 788
+  },
+  "calibration_routing": {
+    "E_disclosure_apr": true,
+    "E_disclosure_cooling_off_period": true,
+    "E_disclosure_fees_and_charges_breakup": true,
+    "E_disclosure_grievance_redressal_officer": true,
+    "E_disclosure_penal_charges": true,
+    "E_disclosure_recovery_agent_policy": true,
+    "E_disclosure_repayment_schedule": true,
+    "E_disclosure_total_cost_of_credit": true,
+    "E_disclosures_complete": false,
+    "E_memo_matches_grid": true,
+    "E_rate_math_correct": true
+  },
+  "external_model_calls": 0,
+  "failed_stage_calls": 0,
+  "files": 100,
+  "kind": "offline_simulator_smoke_validation",
+  "limitation": "Simulator responses cannot establish real Jev model quality or production GO.",
+  "outcomes": {
+    "DECLINE_RECOMMENDED": 12,
+    "DEFICIENCY_NOTICE": 33,
+    "DISBURSAL_BLOCKED": 50,
+    "DISBURSAL_CLEARED_FOR_HUMAN_SIGNOFF": 50,
+    "FRAUD_INVESTIGATION": 14,
+    "HUMAN_REVIEW": 21,
+    "PROCEED_TO_SANCTIONING_AUTHORITY": 20,
+    "WATCHLIST_T0": 62,
+    "WATCHLIST_T1": 22,
+    "WATCHLIST_T2": 9,
+    "WATCHLIST_T3": 7
+  },
+  "pii": {
+    "clean_false_positive_rate": 0.0,
+    "clean_false_positives": 0,
+    "clean_total": 121,
+    "fixture_catch_rate": 1.0,
+    "fixture_caught": 264,
+    "fixture_total": 264,
+    "full_book_known_pii_leak_hits": 0,
+    "gate_findings": 0,
+    "leak_examples": [],
+    "leak_scan_status": "MEASURED",
+    "outbound_states_scanned": 300
+  },
+  "policy_version": "policy-2026.10-v2",
+  "recommendation": "PROVISIONAL: NOT A GO",
+  "seed": 20261001,
+  "stage_calls": 300
+}
